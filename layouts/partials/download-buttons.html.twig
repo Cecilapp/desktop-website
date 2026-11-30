@@ -11,6 +11,14 @@
                     {%- trans with {'%os%': download.name} %}Download for %os%{% endtrans %}
                     {%- if download.arch %} <span class="font-normal text-navy-800">({{ download.arch }})</span>{% endif ~%}
                   </a>
+                  {%- if loop.last %}
+                  {#- app stores, after the installers: `universal`, so the detection script keeps them with the installers of their OS ~#}
+                  {%- for store in site.download.stores ?? [] ~%}
+                  <a href="{{ store.url }}?hl={{ site.language.locale|lower|replace({'_': '-'}) }}" data-os="{{ store.os }}" data-arch="universal" class="inline-flex items-center gap-2 rounded-lg bg-[#005fb8] px-6 py-3 font-semibold text-white shadow hover:bg-[#1a6fc0]"{# blue of the store's own button (Fluent accent) #}>
+                    {%- trans with {'%store%': store.name} %}Get it from the %store%{% endtrans ~%}
+                  </a>
+                  {%- endfor %}
+                  {%- endif %}
                   {%- else ~%}
                   <span aria-disabled="true" class="inline-flex cursor-not-allowed items-center gap-2 rounded-lg px-6 py-3 font-semibold {{ light ? 'bg-slate-100 text-slate-400 dark:bg-white/10 dark:text-navy-300' : 'bg-white/10 text-navy-300' }}">
                     {{- include('partials/icon.html.twig', {name: 'download', class: 'size-5'}) ~}}

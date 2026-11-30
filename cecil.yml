@@ -87,6 +87,10 @@ download:
         x64: Intel
         universal: Universal
       default_arch: Intel # file name without architecture (electron-builder)
+  stores: # app stores, shown after the installers, with those of the same OS
+    - name: Microsoft Store
+      os: windows
+      url: https://apps.microsoft.com/detail/9NM1GQ85XX94 # the language of the page (`hl`) is added
 
 theme:
   - docs       # layouts of the documentation (`pages/docs/`); the homepage keeps `layouts/index.html.twig`
