@@ -4,7 +4,7 @@ description: Éditez la configuration d'un site avec un formulaire, ou en YAML, 
 ---
 # Configuration
 
-La section **Configuration** d'un site (`Ctrl/⌘+6`) édite son fichier de configuration (`cecil.yml`), en 4 onglets : **Formulaire**, **Avancé**, **Rédaction** (le [profil du site](#redaction), dans un autre fichier) et **YAML**.
+La section **Configuration** d'un site (`Ctrl/⌘+6`) a deux écrans, un par fichier, choisis en haut de la section : **Site** édite le fichier de configuration de Cecil (`cecil.yml`), en 3 onglets : **Formulaire**, **Avancé** et **YAML** ; **Rédaction** édite le [profil du site](#redaction) pour ses rédacteurs (`.cecil-desktop.yml`). Quitter un écran avec des modifications non enregistrées demande confirmation.
 
 Seules les entrées modifiées sont réécrites : les commentaires et le reste du fichier sont conservés. Un champ vide garde la valeur par défaut de Cecil, affichée en indication.
 
@@ -35,7 +35,7 @@ Les options du build : les valeurs par défaut de Cecil conviennent à la plupar
 
 ## Rédaction
 
-L'onglet **Rédaction** décrit ce que peuvent faire les rédacteurs du site en [mode Rédaction](writing-mode.md) : si le site s'ouvre en mode Rédaction pour tout le monde, son responsable, les sections modifiables, les droits sur les pages, les dossiers des médias et les cibles de publication partagées. Il est enregistré dans `.cecil-desktop.yml`, à la racine du site (pas dans `cecil.yml`), avec son propre bouton **Enregistrer**.
+L'écran **Rédaction** décrit ce que peuvent faire les rédacteurs du site en [mode Rédaction](writing-mode.md) : si le site s'ouvre en mode Rédaction pour tout le monde, son responsable, les sections modifiables, les droits sur les pages, les dossiers des médias et les cibles de publication partagées. Il est enregistré dans `.cecil-desktop.yml`, à la racine du site (pas dans `cecil.yml`) : versionnez-le avec le site pour que les rédacteurs le reçoivent ; il ne contient aucun jeton.
 
 ## YAML
 
