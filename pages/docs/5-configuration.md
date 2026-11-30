@@ -14,7 +14,8 @@ Only the changed entries are rewritten: the comments and the rest of the file ar
 
 The table of contents, on the right, goes to each group of options:
 
-- **Site**: title, baseline, base URL, absolute URLs, description, author, and **Theme(s)**, separated by commas, in order of priority;
+- **Site**: title, baseline, base URL, absolute URLs, description, author, **Site image** (the default image of shares: Open Graph, cards of social networks, a path of an asset or a URL), and **Theme(s)**, separated by commas, in order of priority;
+- **Social networks**: the URL of each profile (which adds a `rel="me"` link) and its account: the site account on Twitter/X, the `fediverse:creator` on Mastodon, the profile ID on Facebook, the username on the others; used by the meta tags of the pages;
 - **Languages**: the main language (and whether its pages are prefixed too, e.g. `/en/…`), and the other languages, with their code, name and locale;
 - **By language**, when the site has several languages: the title, baseline, description, author, date format and menus of each language (an empty field uses the value of the site);
 - **Taxonomies**: their plural and singular names (`disabled` to disable one);
@@ -27,6 +28,7 @@ The table of contents, on the right, goes to each group of options:
 The build options: the default values of Cecil suit most sites.
 
 - **Pages**: the path of the next pages of a list, and the **Front matter check** (`pages.validation`): `error` (an invalid page is skipped), `warning` (the page is kept, with a warning), `strict` (the build fails) or disabled;
+- **Meta tags**: the tags of the `<head>` added by Cecil (search engines, sharing on social networks): title divider, robots directives, page title only, the tags included (previous / next links, image, Open Graph, Twitter/X Card, Mastodon, Dublin Core), the sections of the articles, the favicon, and the **Structured data (JSON-LD)** with the type of the articles and the publisher of the site;
 - **Assets**: fingerprint in the file names, minification of CSS and JavaScript, Sass output, quality and optimization of the images;
 - **Optimization** of the generated files (HTML, CSS, JavaScript, images);
 - **Cache and output**: the cache, and the cache and output folders.
@@ -43,7 +45,7 @@ The **YAML** tab edits the whole file, for the options that are not in the form 
 
 When something has changed, a bar shows **Unsaved changes**, with **Discard changes** and **Save** (`Ctrl/⌘+S`).
 
-Before writing the file, the configuration is checked against the schema of Cecil: if it is invalid, or uses deprecated options, it is not saved, and **Go to line …** opens the YAML at the faulty line. A tab with errors shows their number.
+Before writing the file, the configuration is checked against the schema of Cecil: if it is invalid, or uses deprecated options, it is not saved, and **Go to line …** opens the YAML at the faulty line. A tab with errors shows their number. An error is shown on its field, or on its row (an entry of a menu, a taxonomy, a social network).
 
 :::info
 The options are documented in the [configuration documentation of Cecil](https://cecil.app/documentation/configuration/).

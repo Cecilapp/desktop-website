@@ -84,6 +84,8 @@ Si le front matter n'est pas en YAML, ou ne peut pas être lu, tout le fichier e
 
 <span class="tag">Pro</span> Si le site définit un schéma de ses pages (`pages.schema` dans la configuration), ses variables sont aussi présentées comme des champs de formulaire, avec leur type (texte, liste de valeurs, nombre, interrupteur, date, liste…), leur valeur par défaut et un badge **Requis** : les variables communes sous **Variables du site**, celles de la section sous **Variables de « section »**.
 
+Une variable soumise à une condition (la règle `when` du schéma) n'apparaît que lorsqu'elle s'applique, par ex. les champs d'un bloc choisis selon son type ; sinon, elle n'est pas enregistrée.
+
 Dans la version gratuite, ces variables restent dans **Autres variables (YAML)**, et sont toujours vérifiées ; en [mode Rédaction](writing-mode.md), le formulaire est gratuit.
 
 ## Plan
