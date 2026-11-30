@@ -14,7 +14,7 @@
                   {%- if loop.last %}
                   {#- app stores, after the installers: `universal`, so the detection script keeps them with the installers of their OS ~#}
                   {%- for store in site.download.stores ?? [] ~%}
-                  <a href="{{ store.url }}?hl={{ site.language.locale|lower|replace({'_': '-'}) }}" data-os="{{ store.os }}" data-arch="universal" class="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold ring-1 {{ light ? 'text-navy-900 ring-slate-300 hover:bg-white hover:ring-navy-300 dark:text-white dark:ring-white/20 dark:hover:bg-white/10' : 'text-white ring-white/30 hover:bg-white/10' }}">
+                  <a href="{{ store.url }}?hl={{ site.language.locale|lower|replace({'_': '-'}) }}" data-os="{{ store.os }}" data-arch="universal" class="inline-flex items-center gap-2 rounded-lg bg-[#005fb8] px-6 py-3 font-semibold text-white shadow hover:bg-[#1a6fc0]"{# blue of the store's own button (Fluent accent) #}>
                     {%- trans with {'%store%': store.name} %}Get it from the %store%{% endtrans ~%}
                   </a>
                   {%- endfor %}
