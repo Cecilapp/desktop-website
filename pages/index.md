@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # content of the homepage, in the order of its sections (layout: layouts/index.html.twig)
 announce: # thin bar above the navigation (optional)
-  text: "New in 0.19: a guided tour of the app."
+  text: "New in 0.20: social networks and meta tags in the Configuration screen."
   link: Read the changelog
   page: docs/changelog
-  anchor: v0.19.0
+  anchor: v0.20.0
 
 hero:
   badge: Beta
