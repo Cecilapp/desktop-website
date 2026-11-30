@@ -270,7 +270,7 @@ faq:
     - question: Quels systèmes sont pris en charge ?
       answer: Windows 10+ et macOS 12+ (Intel et Apple Silicon). Linux est prévu.
     - question: Pourquoi mon système m'avertit-il à l'installation ?
-      answer: "Cecil Desktop n'est pas encore signé : le système signale donc un éditeur inconnu. Sous Windows, cliquez sur *Informations complémentaires* puis *Exécuter quand même*. Sous macOS, ouvrez *Réglages Système › Confidentialité et sécurité* et cliquez sur *Ouvrir quand même*. La signature est en cours."
+      answer: "Cecil Desktop n'est pas encore signé : le système signale donc un éditeur inconnu. Sous Windows, cliquez sur *Informations complémentaires* puis *Exécuter quand même*. Sous macOS, ouvrez *Réglages Système › Confidentialité et sécurité* et cliquez sur *Ouvrir quand même*. La signature est en cours. Sous Windows, la copie du [Microsoft Store](/fr/docs/getting-started/#depuis-le-microsoft-store) est signée : aucun avertissement."
     - question: Est-ce open source ?
       answer: "Cecil, le générateur de site statique (CLI) embarqué dans Cecil Desktop, est open source : son code source est sur [GitHub](https://github.com/Cecilapp/Cecil). Vos sites restent des projets Cecil standards, que vous pouvez builder sans l'application."
 

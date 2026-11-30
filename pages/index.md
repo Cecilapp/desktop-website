@@ -270,7 +270,7 @@ faq:
     - question: Which systems are supported?
       answer: Windows 10+ and macOS 12+ (Intel and Apple Silicon). Linux is planned.
     - question: Why does my system warn me when installing?
-      answer: "Cecil Desktop is not signed yet, so the system warns about an unknown publisher. On Windows, click *More info* then *Run anyway*. On macOS, open *System Settings › Privacy & Security* and click *Open Anyway*. Signing is on its way."
+      answer: "Cecil Desktop is not signed yet, so the system warns about an unknown publisher. On Windows, click *More info* then *Run anyway*. On macOS, open *System Settings › Privacy & Security* and click *Open Anyway*. Signing is on its way. On Windows, the copy of the [Microsoft Store](/docs/getting-started/#from-the-microsoft-store) is signed: no warning."
     - question: Is it open source?
       answer: "Cecil, the static site generator (CLI) embedded in Cecil Desktop, is open source: its source code is on [GitHub](https://github.com/Cecilapp/Cecil). Your sites stay standard Cecil projects, that you can build without the app."
 
