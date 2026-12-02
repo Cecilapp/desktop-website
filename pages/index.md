@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # content of the homepage, in the order of its sections (layout: layouts/index.html.twig)
 announce: # thin bar above the navigation (optional)
-  text: "New in 0.20: social networks and meta tags in the Configuration screen."
+  text: "New in 0.21: folders and drag and drop in the pages tree, page history and page models."
   link: Read the changelog
   page: docs/changelog
-  anchor: v0.20.0
+  anchor: v0.21.0
 
 hero:
   badge: Beta
