@@ -53,6 +53,8 @@ In the editor, `Ctrl/⌘+B` makes the text bold instead of folding the sidebar.
 | | Rename the page | `F2` | `F2` |
 | | Duplicate the page | `Ctrl+D` | `⌘D` |
 | | Move the page to the trash | `Delete` | `⌘⌫` |
+| | Add a page to the selection | `Ctrl+click` | `⌘+click` |
+| | Select a range of pages | `Shift+click` | `⇧+click` |
 | Command palette | Choose an action | `↑` `↓` then `Enter` | `↑` `↓` then `Enter` |
 | | Close the palette | `Esc` | `Esc` |
 
