@@ -53,6 +53,8 @@ Dans l'éditeur, `Ctrl/⌘+B` met le texte en gras au lieu de replier la barre l
 | | Renommer la page | `F2` | `F2` |
 | | Dupliquer la page | `Ctrl+D` | `⌘D` |
 | | Mettre la page à la corbeille | `Suppr` | `⌘⌫` |
+| | Ajouter une page à la sélection | `Ctrl+clic` | `⌘+clic` |
+| | Sélectionner une suite de pages | `Maj+clic` | `⇧+clic` |
 | Palette de commandes | Choisir une action | `↑` `↓` puis `Entrée` | `↑` `↓` puis `Entrée` |
 | | Fermer la palette | `Échap` | `Échap` |
 

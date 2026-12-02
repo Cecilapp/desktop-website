@@ -81,7 +81,7 @@ Le compte d'un site est choisi parmi les comptes de l'hôte de son dépôt, celu
 
 ## Limites
 
-Cecil Desktop n'est pas un client Git : pas de branches à changer, pas d'historique à parcourir, pas de rebase. Un dépôt dans un état que l'application ne gère pas est signalé, et laissé à Git :
+Cecil Desktop n'est pas un client Git : pas de branches à changer, pas d'historique à parcourir (sauf l'[historique d'une page](content.md#historique)), pas de rebase. Un dépôt dans un état que l'application ne gère pas est signalé, et laissé à Git :
 
 - pas de dépôt distant (`origin`), ou une adresse qui n'est ni HTTPS ni SSH sur un hôte connu ;
 - sur aucune branche, ou une opération Git en cours (rebase, cherry-pick…) ;

@@ -81,7 +81,7 @@ The account of a site is chosen among the accounts of the host of its repository
 
 ## Limits
 
-Cecil Desktop is not a Git client: there are no branches to switch, no history to browse, no rebase. A repository in a state the app doesn't handle is reported, and left to Git:
+Cecil Desktop is not a Git client: there are no branches to switch, no history to browse (except the [history of a page](content.md#history)), no rebase. A repository in a state the app doesn't handle is reported, and left to Git:
 
 - no remote repository (`origin`), or an address that is neither HTTPS nor SSH on a known host;
 - not on a branch, or a Git operation in progress (rebase, cherry-pick…);
