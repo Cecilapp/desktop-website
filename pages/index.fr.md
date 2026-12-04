@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # contenu de la page d'accueil, dans l'ordre de ses sections (layout : layouts/index.html.twig)
 announce: # fine barre au-dessus de la navigation (optionnelle)
-  text: "Nouveau dans la 0.21 : dossiers et glisser-déposer dans l'arborescence des pages, historique et modèles de pages."
+  text: "Nouveau dans la 0.22 : un écran Schémas pour le front matter de votre site, et le formulaire d'une page dans sa langue."
   link: Lire les nouveautés
   page: docs/changelog
-  anchor: v0.21.0
+  anchor: v0.22.0
 
 hero:
   badge: Bêta
