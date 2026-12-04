@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # content of the homepage, in the order of its sections (layout: layouts/index.html.twig)
 announce: # thin bar above the navigation (optional)
-  text: "New in 0.21: folders and drag and drop in the pages tree, page history and page models."
+  text: "New in 0.22: a Schemas screen for the front matter of your site, and the page form in the language of the page."
   link: Read the changelog
   page: docs/changelog
-  anchor: v0.21.0
+  anchor: v0.22.0
 
 hero:
   badge: Beta
