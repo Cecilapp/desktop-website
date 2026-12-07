@@ -23,6 +23,7 @@ Pendant la bêta, toutes les fonctions sont disponibles sans licence.
 | [Synchronisation Git](git.md) : ouverture d'un site depuis son dépôt, état, Récupérer et Envoyer, résolution des conflits | ✓ | ✓ |
 | [Mode Rédaction](writing-mode.md), ouverture d'un site en mode Rédaction pour tout le monde | ✓ | ✓ |
 | [Profil de rédaction](writing-mode.md#confier-un-site-a-un-redacteur) : sections modifiables, droits sur les pages, cibles partagées | | Sites Pro |
+| [Assistant IA](assistant.md) : actions sur le texte, consigne, conversation, propositions du front matter, guide de rédaction (avec votre clé ou un modèle local) | | Sites Pro |
 
 Les fonctions Pro sont signalées dans l'application par un badge **Pro**. Sans licence, ou sur un site qui n'est pas un site Pro, rien de ce que vous avez déjà ne vous est retiré : vos sites et vos cibles restent utilisables, seul l'ajout est limité.
 

@@ -126,11 +126,13 @@ writing:
 pro:
   eyebrow: Cecil Desktop Pro
   title: Made for your clients' sites.
-  text: "Choose 5 Pro sites: they get several publishing targets, the SEO and links diagnostics and the full writing profile. Your other sites stay free, without limit."
+  text: "Choose 5 Pro sites: they get the AI assistant, several publishing targets, the SEO and links diagnostics and the full writing profile. Your other sites stay free, without limit."
   link: See the pricing
   items:
     - title: 5 Pro sites
       text: Of your choice, reassignable
+    - title: AI assistant
+      text: Your key, or a local model
     - title: Several targets
       text: Production, staging…
     - title: SEO and links
@@ -139,8 +141,6 @@ pro:
       text: Form of the front matter
     - title: Writing profile
       text: Sections, rights, shared targets
-    - title: 3 computers
-      text: All updates included
 
 more:
   title: And everything you expect.
@@ -220,6 +220,7 @@ pricing:
       lead: "Everything in Free, plus:"
       features:
         - 5 Pro sites of your choice
+        - AI assistant in the editor, with your key or a local model
         - Several publication targets per site
         - SEO and links diagnostics
         - Form of the pages schema
@@ -263,6 +264,10 @@ faq:
       answer: "No. It is a mode of the interface, to make writing simpler: anyone can switch back to the Management mode on their computer (after a confirmation), and the files of the site belong to whoever has them on their disk."
     - question: Where are my sites and tokens stored?
       answer: "Your sites stay where they are, on your disk: Cecil Desktop doesn't move or convert anything. Hosting tokens are encrypted with the system keychain."
+    - question: Which model does the AI assistant use?
+      answer: "The one you choose: Claude with your Anthropic API key, a model of an OpenAI-compatible API (OpenAI, Mistral…), or a model installed on your computer with Ollama or LM Studio. Cecil Desktop resells no access to a model: you pay your provider, or nothing with a local model. See [AI assistant](/docs/assistant/)."
+    - question: What does the AI assistant send, and to whom?
+      answer: "Only when you ask it something: the text of the open page, the passage or the instruction, the title, the description and the writing guide of the site (and the image, for its alternative text). The request goes straight from your computer to the provider you chose, with your key, without going through a Cecil Desktop server. With a local model, nothing leaves your computer, and the assistant can be turned off for a site."
     - question: What is a Pro site?
       answer: "A site the Pro features apply to. The license gives 5 of them, that you choose in the app, and packs of 5 Pro sites can be added for 29 € per year. Your other sites stay managed with the features of the free version. A freed slot can be given to another site 30 days later. See [Cecil Desktop Pro](/docs/pro/)."
     - question: What happens if I stop the Pro subscription?
