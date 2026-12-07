@@ -4,7 +4,7 @@ description: Ce que Cecil Desktop envoie, à qui, et ce qui reste sur votre ordi
 ---
 # Politique de confidentialité
 
-_Dernière mise à jour : 11 novembre 2026_
+_Dernière mise à jour : 7 décembre 2026_
 
 Cecil Desktop fonctionne sur votre ordinateur : pas de compte, pas de mesure d'audience, pas de pistage. Cette page liste tout ce que l'application envoie sur Internet, et pourquoi.
 
@@ -14,13 +14,14 @@ Responsable du traitement : Aperture Lab, entreprise individuelle d'Arnaud Ligny
 
 - Vos sites et leurs fichiers.
 - Les données de l'application (liste des sites, historique des builds et des publications, réglages), dans une base de données locale.
-- Les jetons de vos comptes de publication, chiffrés avec le trousseau du système.
+- Les jetons de vos comptes de publication et les clés de l'assistant IA, chiffrés avec le trousseau du système.
 
 ## Ce que l'application envoie
 
 | Quand | Quoi | À qui |
 |-------|------|-------|
 | Vous publiez un site | Les fichiers du site et le jeton du compte | Le fournisseur choisi (Netlify, Vercel, GitHub, Amazon S3…) |
+| Vous demandez quelque chose à l'[assistant IA](/fr/docs/assistant/) | Le texte de la page ouverte, le passage, la consigne ou les messages de la conversation, le titre, la description, les langues et le guide de rédaction du site ; l'image, pour son texte alternatif ; la clé du compte | Le fournisseur du compte choisi (Anthropic, OpenAI, Mistral…), directement : rien avec un modèle sur votre ordinateur (Ollama, LM Studio) |
 | Vous installez un thème | Les requêtes du thème | [Packagist](https://packagist.org) et l'hébergeur du thème (ex. GitHub) |
 | L'application recherche des mises à jour | Les fichiers demandés, votre adresse IP | desktop.cecil.app ([Netlify](https://www.netlify.com), [Cloudflare R2](https://www.cloudflare.com)) |
 | Vous activez, vérifiez ou désactivez une licence (Pro) | La clé de licence, l'identifiant de son activation, le nom de l'ordinateur et son système | desktop.cecil.app, puis [Polar](https://polar.sh) |
