@@ -154,8 +154,8 @@
               </div>
             </div>
             {%- if feature.screenshot is defined ~%}
-            <div class="mt-10 rounded-3xl bg-navy-100 px-3 pt-3 sm:px-10 sm:pt-10 lg:px-16 lg:pt-16 dark:bg-navy-800">
-              {{- include('partials/screenshot.html.twig', {screenshot: feature.screenshot, class: 'rounded-b-none'}) ~}}
+            <div class="mt-10 rounded-3xl bg-navy-100 p-3 sm:p-10 lg:p-16 dark:bg-navy-800">
+              {{- include('partials/screenshot.html.twig', {screenshot: feature.screenshot}) ~}}
             </div>
             {%- endif ~%}
           </article>
@@ -174,8 +174,8 @@
             {%- endif ~%}
           </div>
           <div class="mt-14 grid items-start gap-12 lg:grid-cols-12">
-            <div class="rounded-3xl bg-navy-100 px-3 pt-3 sm:px-8 sm:pt-8 lg:sticky lg:top-24 lg:col-span-7 dark:bg-navy-700">
-              {{- include('partials/screenshot.html.twig', {screenshot: page.writing.screenshot, class: 'rounded-b-none'}) ~}}
+            <div class="rounded-3xl bg-navy-100 p-3 sm:p-8 lg:sticky lg:top-24 lg:col-span-7 dark:bg-navy-700">
+              {{- include('partials/screenshot.html.twig', {screenshot: page.writing.screenshot}) ~}}
             </div>
             <ul class="grid gap-8 sm:grid-cols-2 lg:col-span-5">
               {%- for item in page.writing.items ~%}
