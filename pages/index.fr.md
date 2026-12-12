@@ -61,6 +61,16 @@ features:
     screenshot:
       image: images/screenshots/content.png
       alt: Éditeur Markdown avec l'arborescence des pages et l'aperçu en direct
+  - kicker: Assister · Pro
+    title: Un assistant IA qui vous laisse le dernier mot
+    docs: docs/assistant
+    text: "Corrigez, reformulez, raccourcissez ou traduisez un passage, écrivez à partir d'une consigne, ou discutez de la page avec l'assistant. Chaque proposition est présentée en comparaison, et rien n'est écrit sans votre accord."
+    points:
+      - Votre propre clé (Anthropic, OpenAI, Mistral…) ou un modèle sur votre ordinateur (Ollama, LM Studio)
+      - Aucun serveur Cecil Desktop entre les deux, clés dans le trousseau du système
+      - Propositions de titre, de description, de termes et de texte alternatif des images
+      - Un guide de rédaction du site, suivi par l'assistant
+      - Désactivable par site, pour un contenu qui ne doit pas quitter l'ordinateur
   - kicker: Builder
     title: Buildez, vérifiez, corrigez
     docs: docs/build-preview-diagnosis
