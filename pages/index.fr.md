@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # contenu de la page d'accueil, dans l'ordre de ses sections (layout : layouts/index.html.twig)
 announce: # fine barre au-dessus de la navigation (optionnelle)
-  text: "Nouveau dans la 0.23 : un assistant IA dans l'éditeur de pages, avec votre clé ou un modèle local."
+  text: "Nouveau dans la 0.24 : un formulaire pour les schémas de vos pages, et des modèles de pages en Twig."
   link: Lire les nouveautés
   page: docs/changelog
-  anchor: v0.23.0
+  anchor: v0.24.0
 
 hero:
   badge: Bêta

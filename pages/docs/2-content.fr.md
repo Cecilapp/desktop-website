@@ -63,7 +63,7 @@ Les versions d'une page partagent son chemin sans la langue (`about.fr.md` est l
 
 ### Modèles de pages
 
-En mode Gestion, le groupe **Modèles** sous l'arborescence liste les modèles du site : `models/<section>.md` pour les nouvelles pages d'une section, `models/default.md` pour celles à la racine. Ouvrez un modèle pour l'éditer comme une page : `%title%` et `%date%` y sont remplacés par le titre et la date du jour quand une page en est créée.
+En mode Gestion, le groupe **Modèles** sous l'arborescence liste les modèles du site : `models/<section>.md` pour les nouvelles pages d'une section, `models/default.md` pour celles à la racine. Ouvrez un modèle pour l'éditer comme une page : `%title%` et `%date%` y sont remplacés par le titre et la date du jour quand une page en est créée ; un modèle peut aussi utiliser des expressions Twig, comme le titre ou la date de la page.
 
 **Nouveau modèle** crée le modèle d'une section, prérempli avec les champs requis de son [schéma](#schema-de-pages) s'il en a un. Sans modèle, les nouvelles pages partent de celui de Cecil.
 
@@ -113,11 +113,13 @@ Si le front matter n'est pas en YAML, ou ne peut pas être lu, tout le fichier e
 
 ### Schéma de pages
 
-<span class="tag">Pro</span> Si le site définit un schéma de ses pages (`pages.schema` dans la configuration), ses variables sont aussi présentées comme des champs de formulaire, avec leur type (texte, liste de valeurs, nombre, interrupteur, date, liste…), leur valeur par défaut et un badge **Requis** : les variables communes sous **Variables du site**, celles de la section sous **Variables de « section »**.
+<span class="tag">Pro</span> Si le site définit un schéma de ses pages (dans l'écran [Configuration › Schémas](configuration.md#schemas)), ses variables sont aussi présentées comme des champs de formulaire, avec leur type (texte, liste de valeurs, nombre, interrupteur, date, liste…), leur valeur par défaut et un badge **Requis** : les variables communes sous **Variables du site**, celles de la section sous **Variables de « section »**.
 
 Une variable soumise à une condition (la règle `when` du schéma) n'apparaît que lorsqu'elle s'applique, par ex. les champs d'un bloc choisis selon son type ; sinon, elle n'est pas enregistrée.
 
 Dans la version gratuite, ces variables restent dans **Autres variables (YAML)**, et sont toujours vérifiées ; en [mode Rédaction](writing-mode.md), le formulaire est gratuit.
+
+En mode Gestion, **Modifier le schéma** ouvre le schéma de la page (ou de sa section) dans l'écran Schémas. **Créer le formulaire de ces variables…** ajoute les autres variables de la page au schéma de la page ou de sa section, puis l'ouvre dans l'écran Schémas.
 
 ## Plan
 

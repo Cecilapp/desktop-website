@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # content of the homepage, in the order of its sections (layout: layouts/index.html.twig)
 announce: # thin bar above the navigation (optional)
-  text: "New in 0.23: an AI assistant in the page editor, with your own key or a local model."
+  text: "New in 0.24: a form for the schemas of your pages, and Twig page models."
   link: Read the changelog
   page: docs/changelog
-  anchor: v0.23.0
+  anchor: v0.24.0
 
 hero:
   badge: Beta

@@ -63,7 +63,7 @@ The versions of a page share its path without the language (`about.fr.md` is the
 
 ### Page models
 
-In Management mode, the **Models** group under the tree lists the models of the site: `models/<section>.md` for the new pages of a section, `models/default.md` for those at the root. Open a model to edit it like a page: `%title%` and `%date%` are replaced by the title and the date of the day when a page is created from it.
+In Management mode, the **Models** group under the tree lists the models of the site: `models/<section>.md` for the new pages of a section, `models/default.md` for those at the root. Open a model to edit it like a page: `%title%` and `%date%` are replaced by the title and the date of the day when a page is created from it; a model can also use Twig expressions, like the title or the date of the page.
 
 **New model** creates the model of a section, prefilled with the required fields of its [schema](#pages-schema) if it has one. Without a model, the new pages start from the one of Cecil.
 
@@ -113,11 +113,13 @@ If the front matter is not in YAML, or can't be read, the whole file is edited a
 
 ### Pages schema
 
-<span class="tag">Pro</span> If the site defines a schema of its pages (`pages.schema` in the configuration), its variables are shown as form fields too, with their type (text, list of values, number, switch, date, list…), their default value and a **Required** badge: common variables under **Variables of the site**, those of the section under **Variables of “section”**.
+<span class="tag">Pro</span> If the site defines a schema of its pages (in the [Configuration › Schemas](configuration.md#schemas) screen), its variables are shown as form fields too, with their type (text, list of values, number, switch, date, list…), their default value and a **Required** badge: common variables under **Variables of the site**, those of the section under **Variables of “section”**.
 
 A variable with a condition (the `when` rule of the schema) is shown only when it applies, e.g. the fields of a block chosen by its type; otherwise it is not saved.
 
 In the free version, these variables stay in **Other variables (YAML)**, and are still checked; in [Writing mode](writing-mode.md), the form is free.
+
+In Management mode, **Edit the schema** opens the schema of the page (or of its section) in the Schemas screen. **Create the form of these variables…** adds the other variables of the page to the schema of the page or of its section, then opens it in the Schemas screen.
 
 ## Outline
 
