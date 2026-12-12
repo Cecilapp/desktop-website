@@ -1,6 +1,6 @@
 ---
 title: Preferences
-description: Language and theme of the app, builds and preview, editor, updates and hosting accounts.
+description: Language and theme of the app, builds and preview, editor, updates, hosting accounts and AI assistant.
 ---
 # Preferences
 
@@ -18,7 +18,7 @@ description: Language and theme of the app, builds and preview, editor, updates 
 
 ## Accounts
 
-The hosting accounts used to publish your sites: see [Publishing](publishing/index.md#accounts).
+The hosting accounts used to publish your sites: see [Publishing](publishing/index.md#accounts). The accounts of the AI assistant (Anthropic, OpenAI-compatible API): see [AI assistant](assistant.md).
 
 ## Builds and preview
 
@@ -45,6 +45,10 @@ On Windows, Cecil Desktop downloads its updates when it starts. When one is read
 The copy of the [Microsoft Store](getting-started.md#from-the-microsoft-store) is updated by the Store: **Check for Updates** is not available there.
 
 On macOS, automatic updates are not available yet: download the new version from the [website](/#download), and install it over the previous one.
+
+## AI assistant
+
+The account and the model of the assistant of the page editor, and your agreement to send the text of the pages to their provider: see [AI assistant](assistant.md).
 
 ## License
 

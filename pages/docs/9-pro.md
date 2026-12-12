@@ -23,6 +23,7 @@ During the beta, every feature is available without a license.
 | [Git sync](git.md): opening a site from its repository, state, Fetch and Send, resolution of conflicts | ✓ | ✓ |
 | [Writing mode](writing-mode.md), opening a site in Writing mode for everyone | ✓ | ✓ |
 | [Writing profile](writing-mode.md#hand-a-site-to-a-writer): editable sections, rights on the pages, shared targets | | Pro sites |
+| [AI assistant](assistant.md): actions on the text, instruction, conversation, front matter proposals, writing guide (with your key or a local model) | | Pro sites |
 
 The Pro features are shown in the app with a **Pro** badge. Without a license, or on a site that is not a Pro site, nothing you already have is taken away: your sites and targets stay usable, only adding more is limited.
 

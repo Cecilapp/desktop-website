@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # contenu de la page d'accueil, dans l'ordre de ses sections (layout : layouts/index.html.twig)
 announce: # fine barre au-dessus de la navigation (optionnelle)
-  text: "Nouveau dans la 0.22 : un écran Schémas pour le front matter de votre site, et le formulaire d'une page dans sa langue."
+  text: "Nouveau dans la 0.23 : un assistant IA dans l'éditeur de pages, avec votre clé ou un modèle local."
   link: Lire les nouveautés
   page: docs/changelog
-  anchor: v0.22.0
+  anchor: v0.23.0
 
 hero:
   badge: Bêta
@@ -126,11 +126,13 @@ writing:
 pro:
   eyebrow: Cecil Desktop Pro
   title: Pensé pour les sites de vos clients.
-  text: "Choisissez 5 sites Pro : ils profitent de plusieurs cibles de publication, des diagnostics SEO et liens et du profil de rédaction complet. Vos autres sites restent gratuits, sans limite."
+  text: "Choisissez 5 sites Pro : ils profitent de l'assistant IA, de plusieurs cibles de publication, des diagnostics SEO et liens et du profil de rédaction complet. Vos autres sites restent gratuits, sans limite."
   link: Voir les tarifs
   items:
     - title: 5 sites Pro
       text: Au choix, réattribuables
+    - title: Assistant IA
+      text: Votre clé, ou un modèle local
     - title: Cibles multiples
       text: Production, recette…
     - title: SEO et liens
@@ -139,8 +141,6 @@ pro:
       text: Formulaire du front matter
     - title: Profil de rédaction
       text: Sections, droits, cibles partagées
-    - title: 3 ordinateurs
-      text: Toutes les mises à jour
 
 more:
   title: Et tout ce que vous attendez.
@@ -220,6 +220,7 @@ pricing:
       lead: "Tout ce qui est dans Gratuit, plus :"
       features:
         - 5 sites Pro au choix
+        - Assistant IA dans l'éditeur, avec votre clé ou un modèle local
         - Plusieurs cibles de publication par site
         - Diagnostics SEO et liens
         - Formulaire du schéma de pages
@@ -263,6 +264,10 @@ faq:
       answer: "Non. C'est un mode de l'interface, pour simplifier la rédaction : chacun peut revenir en mode Gestion sur son ordinateur (après une confirmation), et les fichiers du site appartiennent à qui les a sur son disque."
     - question: Où sont stockés mes sites et mes jetons ?
       answer: "Vos sites restent là où ils sont, sur votre disque : Cecil Desktop ne déplace ni ne convertit rien. Les jetons des hébergeurs sont chiffrés avec le trousseau du système."
+    - question: Quel modèle utilise l'assistant IA ?
+      answer: "Celui que vous choisissez : Claude avec votre clé d'API Anthropic, un modèle d'une API compatible OpenAI (OpenAI, Mistral…), ou un modèle installé sur votre ordinateur avec Ollama ou LM Studio. Cecil Desktop ne revend aucun accès à un modèle : vous payez votre fournisseur, ou rien avec un modèle local. Voir [Assistant IA](/fr/docs/assistant/)."
+    - question: Qu'est-ce que l'assistant IA envoie, et à qui ?
+      answer: "Seulement quand vous lui demandez quelque chose : le texte de la page ouverte, le passage ou la consigne, le titre, la description et le guide de rédaction du site (et l'image, pour son texte alternatif). La demande part directement de votre ordinateur vers le fournisseur que vous avez choisi, avec votre clé, sans passer par un serveur de Cecil Desktop. Avec un modèle local, rien ne quitte votre ordinateur, et l'assistant peut être désactivé pour un site."
     - question: Qu'est-ce qu'un site Pro ?
       answer: "Un site sur lequel s'appliquent les fonctions Pro. La licence en donne 5, que vous choisissez dans l'application, et des packs de 5 sites Pro s'ajoutent pour 29 € par an. Vos autres sites restent gérés avec les fonctions de la version gratuite. Un emplacement libéré peut être réattribué à un autre site 30 jours plus tard. Voir [Cecil Desktop Pro](/fr/docs/pro/)."
     - question: Que se passe-t-il si j'arrête l'abonnement Pro ?
