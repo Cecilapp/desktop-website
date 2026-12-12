@@ -30,9 +30,10 @@ const SHOTS = [
   ['output', 'main', 1], ['diagnosis', 'main', 0.9], ['palette', 'main', 0.7],
   ['frontmatter', 'main', 1], ['images', 'main', 0.9], ['new-site', 'main', 1],
   ['publish-target', 'main', 0.9], ['themes', 'main', 1], ['config', 'main', 1],
-  ['preferences', 'prefs', 1], ['license', 'prefs', 1], ['writing', 'main', 1],
+  ['preferences', 'prefs', 1], ['license', 'prefs', 1], ['writing', 'main', 1], ['assistant', 'main', 1],
 ];
-const wanted = name => !only.length || only.includes(name);
+// `assistant` only when named: the AI assistant needs a model (see README)
+const wanted = name => (!only.length && name !== 'assistant') || only.includes(name);
 
 (async () => {
   if (!processOnly) await capture();
@@ -127,6 +128,15 @@ async function capture() {
     await sleep(3500);
     await shot('images');
     await page.keyboard.press('Escape'); await sleep(400);
+
+    // AI assistant: Rephrase of the first paragraph of CONTENT_PAGE, its proposal shown as a diff, then rejected
+    if (wanted('assistant')) {
+      await page.locator('.cm-line').first().click({ clickCount: 3 }); await sleep(300);
+      await labelled('Assistant').click(); await sleep(700);
+      await menuItem('Rephrase'); await sleep(6000);
+      await shot('assistant');
+      await page.keyboard.press('Escape'); await sleep(800);
+    }
 
     // Publishing: the targets, with the history of the first one
     await go(`/projects/${contentSite}/publish`);

@@ -20,6 +20,7 @@ Pendant la bêta, toutes les fonctions sont disponibles sans licence.
 | Diagnostics : configuration, front matter, cache | ✓ | ✓ |
 | [Diagnostics : SEO et liens](build-preview-diagnosis.md#diagnostic) | | Sites Pro |
 | [Formulaire du schéma de pages](content.md#schema-de-pages) | En mode Rédaction | Sites Pro |
+| [Écran Schémas](configuration.md#schemas) : les champs d'un schéma en arbre et leur formulaire, champs des thèmes, Redéfinir dans le site | En YAML | Sites Pro |
 | [Synchronisation Git](git.md) : ouverture d'un site depuis son dépôt, état, Récupérer et Envoyer, résolution des conflits | ✓ | ✓ |
 | [Mode Rédaction](writing-mode.md), ouverture d'un site en mode Rédaction pour tout le monde | ✓ | ✓ |
 | [Profil de rédaction](writing-mode.md#confier-un-site-a-un-redacteur) : sections modifiables, droits sur les pages, cibles partagées | | Sites Pro |

@@ -4,11 +4,11 @@ description: Éditez la configuration d'un site avec un formulaire, ou en YAML, 
 ---
 # Configuration
 
-La section **Configuration** d'un site (`Ctrl/⌘+6`) a deux écrans, un par fichier, choisis en haut de la section : **Site** édite le fichier de configuration de Cecil (`cecil.yml`), en 3 onglets : **Formulaire**, **Avancé** et **YAML** ; **Rédaction** édite le [profil du site](#redaction) pour ses rédacteurs (`.cecil-desktop.yml`). Quitter un écran avec des modifications non enregistrées demande confirmation.
+La section **Configuration** d'un site (`Ctrl/⌘+6`) a trois écrans, choisis en haut de la section : **Site** édite le fichier de configuration de Cecil (`cecil.yml`), en 3 onglets : **Général**, **Avancé** et **YAML** ; **Schémas**, en mode Gestion, édite les [schémas des pages](#schemas) ; **Rédaction** édite le [profil du site](#redaction) pour ses rédacteurs (`.cecil-desktop.yml`). Quitter un écran avec des modifications non enregistrées demande confirmation.
 
 Seules les entrées modifiées sont réécrites : les commentaires et le reste du fichier sont conservés. Un champ vide garde la valeur par défaut de Cecil, affichée en indication.
 
-## Formulaire
+## Général
 
 ![Le formulaire de configuration d'un site](/images/screenshots/config.png "Formulaire de configuration")
 
@@ -33,13 +33,27 @@ Les options du build : les valeurs par défaut de Cecil conviennent à la plupar
 - **Optimisation** des fichiers générés (HTML, CSS, JavaScript, images) ;
 - **Cache et sortie** : le cache, et les dossiers du cache et de sortie.
 
+## Schémas
+
+En mode Gestion, l'écran **Schémas** édite les schémas du front matter des pages (`pages.schema`), qui décrivent leurs variables : le [formulaire des pages](content.md#schema-de-pages) en est fait, et Cecil vérifie les pages avec.
+
+À gauche, les clés : **Toutes les pages**, les **Sections** et les **Pages** qui ont leur propre schéma ; « aucun » marque celles qui n'en ont pas encore, « thème » celles dont les champs viennent seulement d'un thème. **Nouveau schéma** en crée un pour une page ou une section. Les champs d'une section ou d'une page remplacent ceux de toutes les pages. Un nouveau schéma est enregistré dans le dossier `schemas/` du site (un fichier par clé, `_all.yml` pour toutes les pages), ou dans `pages.schema` de la configuration si le site y garde déjà ses schémas.
+
+<span class="tag">Pro</span> L'onglet **Formulaire** présente les champs du schéma en arbre : les champs d'un groupe, ou des éléments d'une liste de groupes, sont imbriqués et repliables ; faites glisser un champ par sa poignée pour le déplacer, et **Ajouter un champ** en ajoute un. Choisissez un champ pour modifier son nom, son type, s'il est **Requis**, son **Libellé** et son **Aide** (affichés dans le formulaire des pages), son format, sa **Valeur par défaut**, ses **Valeurs permises**, son minimum et son maximum, son **Motif** et sa **Condition** (le champ n'est permis que si d'autres variables ont certaines valeurs). Seuls les champs modifiés sont réécrits, et les messages de Cecil s'affichent sur le champ en cause.
+
+Les champs apportés par les thèmes du site sont listés sous l'arbre, avec leur thème : choisissez-en un pour voir ses règles. **Redéfinir dans le site** le copie, avec toutes ses règles, dans le schéma du site pour le modifier.
+
+L'onglet **YAML** édite le schéma en texte ; dans la version gratuite, c'est le seul.
+
+**Enregistrer le schéma** (`Ctrl/⌘+S`) le vérifie comme Cecil avant de l'écrire, puis vérifie les pages : celles qui ne respectent plus le schéma sont listées, et s'ouvrent dans l'éditeur pour être corrigées (elles ne sont pas modifiées). Le contrôle du front matter des pages (`pages.validation`) se règle dans l'onglet [Avancé](#avance) de l'écran Site.
+
 ## Rédaction
 
 L'écran **Rédaction** décrit ce que peuvent faire les rédacteurs du site en [mode Rédaction](writing-mode.md) : si le site s'ouvre en mode Rédaction pour tout le monde, son responsable, les sections modifiables, les droits sur les pages, les dossiers des médias et les cibles de publication partagées. Il est enregistré dans `.cecil-desktop.yml`, à la racine du site (pas dans `cecil.yml`) : versionnez-le avec le site pour que les rédacteurs le reçoivent ; il ne contient aucun jeton.
 
 ## YAML
 
-L'onglet **YAML** édite tout le fichier, pour les options qui ne sont pas dans le formulaire (par ex. `pages.schema`). **Vérifier** le contrôle sans l'enregistrer.
+L'onglet **YAML** édite tout le fichier, pour les options qui ne sont pas dans le formulaire (les schémas des pages ont leur [écran](#schemas)). **Vérifier** le contrôle sans l'enregistrer.
 
 ## Enregistrer
 

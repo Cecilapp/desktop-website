@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # content of the homepage, in the order of its sections (layout: layouts/index.html.twig)
 announce: # thin bar above the navigation (optional)
-  text: "New in 0.23: an AI assistant in the page editor, with your own key or a local model."
+  text: "New in 0.24: a form for the schemas of your pages, and Twig page models."
   link: Read the changelog
   page: docs/changelog
-  anchor: v0.23.0
+  anchor: v0.24.0
 
 hero:
   badge: Beta
@@ -92,6 +92,20 @@ features:
       - Open, fetch and send in the free version
       - Your repository stays a standard Git repository
     # screenshot: to add (images/screenshots/git.png and git.dark.png)
+  - kicker: Assist · Pro
+    title: An AI assistant that leaves you the last word
+    docs: docs/assistant
+    text: Correct, rephrase, shorten or translate a passage, write from an instruction, or discuss the page with the assistant. Every proposal is shown as a diff, and nothing is written until you accept it.
+    points:
+      - Your own key (Anthropic, OpenAI, Mistral…) or a model on your computer (Ollama, LM Studio)
+      - No Cecil Desktop server in between, keys in the system keychain
+      - Proposals for the title, the description, the terms and the alt text of the images
+      - A writing guide for the site, followed by the assistant
+      - Turned off per site, for content that must not leave the computer
+    screenshot:
+      image: images/screenshots/assistant.png
+      video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
+      alt: "Markdown editor with a paragraph rephrased by the AI assistant, its proposal shown as a diff with Accept and Reject"
 
 # spotlight of the Writing mode
 writing:

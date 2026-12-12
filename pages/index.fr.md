@@ -2,10 +2,10 @@
 title: Cecil Desktop
 # contenu de la page d'accueil, dans l'ordre de ses sections (layout : layouts/index.html.twig)
 announce: # fine barre au-dessus de la navigation (optionnelle)
-  text: "Nouveau dans la 0.23 : un assistant IA dans l'éditeur de pages, avec votre clé ou un modèle local."
+  text: "Nouveau dans la 0.24 : un formulaire pour les schémas de vos pages, et des modèles de pages en Twig."
   link: Lire les nouveautés
   page: docs/changelog
-  anchor: v0.23.0
+  anchor: v0.24.0
 
 hero:
   badge: Bêta
@@ -92,6 +92,20 @@ features:
       - Ouvrir, récupérer et envoyer dans la version gratuite
       - Votre dépôt reste un dépôt Git standard
     # screenshot: à ajouter (images/screenshots/git.png et git.dark.png)
+  - kicker: Assister · Pro
+    title: Un assistant IA qui vous laisse le dernier mot
+    docs: docs/assistant
+    text: "Corrigez, reformulez, raccourcissez ou traduisez un passage, écrivez à partir d'une consigne, ou discutez de la page avec l'assistant. Chaque proposition est présentée en comparaison, et rien n'est écrit sans votre accord."
+    points:
+      - Votre propre clé (Anthropic, OpenAI, Mistral…) ou un modèle sur votre ordinateur (Ollama, LM Studio)
+      - Aucun serveur Cecil Desktop entre les deux, clés dans le trousseau du système
+      - Propositions de titre, de description, de termes et de texte alternatif des images
+      - Un guide de rédaction du site, suivi par l'assistant
+      - Désactivable par site, pour un contenu qui ne doit pas quitter l'ordinateur
+    screenshot:
+      image: images/screenshots/assistant.png
+      video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
+      alt: "Éditeur Markdown avec un paragraphe reformulé par l'assistant IA, sa proposition présentée en comparaison avec Accepter et Rejeter"
 
 # mise en avant du mode Rédaction
 writing:
