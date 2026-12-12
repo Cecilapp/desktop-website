@@ -104,6 +104,7 @@ features:
       - Turned off per site, for content that must not leave the computer
     screenshot:
       image: images/screenshots/assistant.png
+      video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
       alt: "Markdown editor with a paragraph rephrased by the AI assistant, its proposal shown as a diff with Accept and Reject"
 
 # spotlight of the Writing mode

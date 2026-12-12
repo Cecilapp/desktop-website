@@ -104,6 +104,7 @@ features:
       - Désactivable par site, pour un contenu qui ne doit pas quitter l'ordinateur
     screenshot:
       image: images/screenshots/assistant.png
+      video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
       alt: "Éditeur Markdown avec un paragraphe reformulé par l'assistant IA, sa proposition présentée en comparaison avec Accepter et Rejeter"
 
 # mise en avant du mode Rédaction
