@@ -54,6 +54,7 @@ Notes:
 | `publish-target` | New target form (Netlify) of `SITE` |
 | `themes` | Catalog of the themes of `SITE` |
 | `config` | Configuration form of `SITE` |
+| `assistant` | Content editor (`CONTENT_SITE`, `CONTENT_PAGE`): **Rephrase** of the AI assistant on its first paragraph, the proposal shown as a diff (only when named: `node screenshots.cjs assistant`) |
 | `preferences`, `accounts`, `license` | Preferences › General, Accounts and License, at the size of their window (860×560) |
 
 `SITE`, `CONTENT_SITE` and `CONTENT_PAGE` are set at the top of `screenshots.cjs` (sites listed in the app).
@@ -71,3 +72,4 @@ Notes:
 - The screenshots are taken at 1600×1000 (125 % scaling) and resized with ffmpeg to 1280×800, with the window buttons of `window-buttons[.dark].png` (170×45, resized to 136×36 like the frames). Under a modal backdrop (dialogs, palette), the buttons are darkened like the title bar (×0.9, ×0.7).
 - `CONTENT_SITE` is switched to Management mode, then to Writing mode for `writing`. Its mode and the layout of the app (Output panel, views of the editor, opened folders) are restored at the end.
 - In Management mode, the notices of a site prepared for writing (`.role-band`) are hidden.
+- `assistant` needs the AI assistant of the app pointed at a model. Do not spend a real key: use a fake OpenAI-compatible model on this computer, like `scripts/fake-ai.mjs` of the app (`php scripts/fake-ai-account.php on` for the dev app), answering a rephrasing of the paragraph. The proposal is rejected: the page is not changed.

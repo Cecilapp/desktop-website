@@ -61,16 +61,6 @@ features:
     screenshot:
       image: images/screenshots/content.png
       alt: Markdown editor with the pages tree and the live preview
-  - kicker: Assist · Pro
-    title: An AI assistant that leaves you the last word
-    docs: docs/assistant
-    text: Correct, rephrase, shorten or translate a passage, write from an instruction, or discuss the page with the assistant. Every proposal is shown as a diff, and nothing is written until you accept it.
-    points:
-      - Your own key (Anthropic, OpenAI, Mistral…) or a model on your computer (Ollama, LM Studio)
-      - No Cecil Desktop server in between, keys in the system keychain
-      - Proposals for the title, the description, the terms and the alt text of the images
-      - A writing guide for the site, followed by the assistant
-      - Turned off per site, for content that must not leave the computer
   - kicker: Build
     title: Build, check, fix
     docs: docs/build-preview-diagnosis
@@ -102,6 +92,19 @@ features:
       - Open, fetch and send in the free version
       - Your repository stays a standard Git repository
     # screenshot: to add (images/screenshots/git.png and git.dark.png)
+  - kicker: Assist · Pro
+    title: An AI assistant that leaves you the last word
+    docs: docs/assistant
+    text: Correct, rephrase, shorten or translate a passage, write from an instruction, or discuss the page with the assistant. Every proposal is shown as a diff, and nothing is written until you accept it.
+    points:
+      - Your own key (Anthropic, OpenAI, Mistral…) or a model on your computer (Ollama, LM Studio)
+      - No Cecil Desktop server in between, keys in the system keychain
+      - Proposals for the title, the description, the terms and the alt text of the images
+      - A writing guide for the site, followed by the assistant
+      - Turned off per site, for content that must not leave the computer
+    screenshot:
+      image: images/screenshots/assistant.png
+      alt: "Markdown editor with a paragraph rephrased by the AI assistant, its proposal shown as a diff with Accept and Reject"
 
 # spotlight of the Writing mode
 writing:
