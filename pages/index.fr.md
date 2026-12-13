@@ -1,19 +1,15 @@
 ---
 title: Cecil Desktop
 # contenu de la page d'accueil, dans l'ordre de ses sections (layout : layouts/index.html.twig)
-announce: # fine barre au-dessus de la navigation (optionnelle)
-  text: "Nouveau dans la 0.24 : un formulaire pour les schémas de vos pages, et des modèles de pages en Twig."
-  link: Lire les nouveautés
-  page: docs/changelog
-  anchor: v0.24.0
-
 hero:
-  badge: Bêta
-  pill: Tout est inclus pendant la bêta
-  pill_url: '#pricing'
+  news: # pastille au-dessus du titre (optionnelle), p. ex. la dernière version
+    badge: Nouveau
+    text: "0.24 : un formulaire pour les schémas de vos pages, et des modèles de pages en Twig"
+    page: docs/changelog
+    anchor: v0.24.0
   title: Du Markdown au site en ligne, <span class="text-gold-400">en un clic</span>.
   text: "Une application desktop native pour gérer et builder vos sites statiques. Cecil est embarqué : rien d'autre à installer."
-  note: Windows 10+ · macOS 12+ (Intel et Apple Silicon) · PHP et Cecil embarqués
+  note: Bêta, tout est inclus · Windows 10+ · macOS 12+ (Intel et Apple Silicon) · PHP et Cecil embarqués
   screenshot:
     image: images/screenshots/sites.png
     video: videos/demo.mp4 # la capture reste en repli (chargement, animations réduites)
