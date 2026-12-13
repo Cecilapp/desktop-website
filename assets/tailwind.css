@@ -3,6 +3,9 @@
 @source "../layouts";
 @source "../pages/index*.md";
 
+/* dark mode driven by the `dark` class set on `<html>` by the Dark mode toggle theme (system preference by default) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
   /* brand colors, from the app icon */
