@@ -1,19 +1,15 @@
 ---
 title: Cecil Desktop
 # content of the homepage, in the order of its sections (layout: layouts/index.html.twig)
-announce: # thin bar above the navigation (optional)
-  text: "New in 0.24: a form for the schemas of your pages, and Twig page models."
-  link: Read the changelog
-  page: docs/changelog
-  anchor: v0.24.0
-
 hero:
-  badge: Beta
-  pill: Everything is included during the beta
-  pill_url: '#pricing'
+  news: # pill above the title (optional), e.g. the latest release
+    badge: New
+    text: A form for the schemas of your pages, and Twig page models
+    page: docs/changelog
+    anchor: v0.24.0
   title: From Markdown to live site, <span class="text-gold-400">in one click</span>.
   text: "A native desktop app to manage and build your static sites. Cecil is embedded: nothing else to install."
-  note: Windows 10+ · macOS 12+ (Intel and Apple Silicon) · PHP and Cecil embedded
+  note: Beta, everything is included · Windows 10+ · macOS 12+ (Intel and Apple Silicon) · PHP and Cecil embedded
   screenshot:
     image: images/screenshots/sites.png
     video: videos/demo.mp4 # the screenshot stays the fallback (loading, reduced motion)

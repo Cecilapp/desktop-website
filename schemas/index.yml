@@ -2,24 +2,20 @@
 # Pages schema of Cecil (`schemas/` directory): the name of this file (`index`) is the ID of the homepage, in every language
 # Checked at build time, and shown as a form by Cecil Desktop; keep the `icon` enums in sync with `layouts/partials/icon.html.twig`
 
-announce:
-  type: map
-  label: Announcement
-  description: Thin bar above the navigation (optional), e.g. the latest release
-  fields:
-    text: { type: string, required: true, label: Text }
-    link: { type: string, required: true, label: Link label }
-    page: { type: string, required: true, label: Linked page, description: "Page ID, e.g. docs/changelog" }
-    anchor: { type: string, label: Anchor, description: "Without #, e.g. v0.17.0", pattern: '[A-Za-z0-9._-]+' }
-
 hero:
   type: map
   required: true
   label: Hero
   fields:
-    badge: { type: string, required: true, label: Badge, description: "e.g. Beta" }
-    pill: { type: string, required: true, label: Pill text }
-    pill_url: { type: string, label: Pill link, default: '#pricing' }
+    news:
+      type: map
+      label: News
+      description: Pill above the title (optional), e.g. the latest release
+      fields:
+        badge: { type: string, required: true, label: Badge, description: "e.g. New" }
+        text: { type: string, required: true, label: Text }
+        page: { type: string, required: true, label: Linked page, description: "Page ID, e.g. docs/changelog" }
+        anchor: { type: string, label: Anchor, description: "Without #, e.g. v0.24.0", pattern: '[A-Za-z0-9._-]+' }
     title: { type: string, required: true, label: Title, description: 'HTML allowed, e.g. <span class="text-gold-400">…</span>' }
     text: { type: string, required: true, label: Text }
     note: { type: string, label: Note, description: "Below the download buttons: systems, requirements" }
