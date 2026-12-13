@@ -32,10 +32,10 @@ proof:
       kind: Votre serveur
     #- name: GitHub
     #  kind: Forge Git
-    - name: GitLab
-      kind: Forge Git
-    - name: Codeberg
-      kind: Forge Git
+    #- name: GitLab
+    #  kind: Forge Git
+    #- name: Codeberg
+    #  kind: Forge Git
 
 intro:
   eyebrow: Une app, tout le cycle
@@ -80,14 +80,6 @@ features:
     screenshot:
       image: images/screenshots/publish.png
       alt: Cible de publication Netlify, avec l'historique des déploiements
-  - kicker: Synchroniser
-    title: Git intégré, sans Git à installer
-    docs: docs/git
-    text: Ouvrez un site depuis son dépôt, récupérez les modifications des autres et envoyez les vôtres, conflits compris. GitHub, GitLab, Gitea, Codeberg…
-    points:
-      - Ouvrir, récupérer et envoyer dans la version gratuite
-      - Votre dépôt reste un dépôt Git standard
-    # screenshot: à ajouter (images/screenshots/git.png et git.dark.png)
   - kicker: Assister · Pro
     title: Un assistant IA qui vous laisse le dernier mot
     docs: docs/assistant
@@ -102,6 +94,14 @@ features:
       image: images/screenshots/assistant.png
       video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
       alt: "Éditeur Markdown avec un paragraphe reformulé par l'assistant IA, sa proposition présentée en comparaison avec Accepter et Rejeter"
+  - kicker: Synchroniser
+    title: Git intégré, sans Git à installer
+    docs: docs/git
+    text: Ouvrez un site depuis son dépôt, récupérez les modifications des autres et envoyez les vôtres, conflits compris. GitHub, GitLab, Gitea, Codeberg…
+    points:
+      - Ouvrir, récupérer et envoyer dans la version gratuite
+      - Votre dépôt reste un dépôt Git standard
+    # screenshot: à ajouter (images/screenshots/git.png et git.dark.png)
 
 # mise en avant du mode Rédaction
 writing:

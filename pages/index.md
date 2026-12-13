@@ -32,10 +32,10 @@ proof:
       kind: Your server
     #- name: GitHub
     #  kind: Git forge
-    - name: GitLab
-      kind: Git forge
-    - name: Codeberg
-      kind: Git forge
+    #- name: GitLab
+    #  kind: Git forge
+    #- name: Codeberg
+    #  kind: Git forge
 
 intro:
   eyebrow: One app, the whole cycle
@@ -80,14 +80,6 @@ features:
     screenshot:
       image: images/screenshots/publish.png
       alt: Netlify publishing target, with the deployments history
-  - kicker: Sync
-    title: Git built in, no Git to install
-    docs: docs/git
-    text: Open a site from its repository, fetch the changes of the others and send yours, conflicts included. GitHub, GitLab, Gitea, Codeberg…
-    points:
-      - Open, fetch and send in the free version
-      - Your repository stays a standard Git repository
-    # screenshot: to add (images/screenshots/git.png and git.dark.png)
   - kicker: Assist · Pro
     title: An AI assistant that leaves you the last word
     docs: docs/assistant
@@ -102,6 +94,14 @@ features:
       image: images/screenshots/assistant.png
       video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
       alt: "Markdown editor with a paragraph rephrased by the AI assistant, its proposal shown as a diff with Accept and Reject"
+  - kicker: Sync
+    title: Git built in, no Git to install
+    docs: docs/git
+    text: Open a site from its repository, fetch the changes of the others and send yours, conflicts included. GitHub, GitLab, Gitea, Codeberg…
+    points:
+      - Open, fetch and send in the free version
+      - Your repository stays a standard Git repository
+    # screenshot: to add (images/screenshots/git.png and git.dark.png)
 
 # spotlight of the Writing mode
 writing:
