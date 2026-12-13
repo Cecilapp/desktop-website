@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2778190f972b3cb87b3ce614036ad27f",
+    "content-hash": "7cc9f2299d5b44339ae4795d6d81edef",
     "packages": [
         {
             "name": "aligny/tailwind-builder",
@@ -66,16 +66,16 @@
         },
         {
             "name": "cecil/theme-darkmodetoggle",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Cecilapp/theme-darkmodetoggle.git",
-                "reference": "1b2089ce30adf5312797faa7f9e6d7c165b6c424"
+                "reference": "212eb8d2a1f90e61de1c890ea20b1d088df56648"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Cecilapp/theme-darkmodetoggle/zipball/1b2089ce30adf5312797faa7f9e6d7c165b6c424",
-                "reference": "1b2089ce30adf5312797faa7f9e6d7c165b6c424",
+                "url": "https://api.github.com/repos/Cecilapp/theme-darkmodetoggle/zipball/212eb8d2a1f90e61de1c890ea20b1d088df56648",
+                "reference": "212eb8d2a1f90e61de1c890ea20b1d088df56648",
                 "shasum": ""
             },
             "require": {
@@ -101,7 +101,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Cecilapp/theme-darkmodetoggle/issues",
-                "source": "https://github.com/Cecilapp/theme-darkmodetoggle/tree/1.0.0"
+                "source": "https://github.com/Cecilapp/theme-darkmodetoggle/tree/1.1.0"
             },
             "funding": [
                 {
@@ -113,8 +113,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-10-09T14:19:09+00:00",
-            "published-time": "2026-10-10T12:20:31+00:00"
+            "time": "2026-12-13T01:33:06+00:00",
+            "published-time": "2026-12-13T01:33:19+00:00"
         },
         {
             "name": "cecil/theme-docs",

@@ -4,7 +4,8 @@
     "cecil/theme-netlify": "^3.0",
     "cecil/theme-docs": "^8.0",
     "cecil/theme-flexsearch": "^1.2",
-    "cecil/theme-pwa": "^3.0"
+    "cecil/theme-pwa": "^3.0",
+    "cecil/theme-darkmodetoggle": "^1.1"
   },
   "config": {
     "process-timeout": 0,

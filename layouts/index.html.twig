@@ -431,21 +431,6 @@
           video.load();
         });
       }
-      // dark variants of the screenshots and videos (`<source media="(prefers-color-scheme: dark)">`) follow the
-      // scheme chosen with the toggle, not only the system one: their media becomes `all` or `not all`
-      (() => {
-        const query = '(prefers-color-scheme: dark)';
-        const sources = [...document.querySelectorAll(`source[media="${query}"]`)];
-        const sync = scheme => sources.forEach(source => {
-          const dark = scheme === 'dark';
-          if (matchMedia(source.media).matches === dark) return;
-          source.media = dark ? 'all' : 'not all';
-          // a picture selects its source again by itself, a video has to be reloaded
-          if (source.parentElement instanceof HTMLVideoElement) source.parentElement.load();
-        });
-        document.addEventListener('colorschemechange', event => sync(event.detail.scheme));
-        sync(window.colorScheme.current());
-      })();
       (async () => {
         const groups = document.querySelectorAll('[data-downloads]');
         // displays the "show all" toggle of a group, labelled for the `context` (desktop or mobile)
