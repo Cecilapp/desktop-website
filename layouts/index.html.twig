@@ -108,7 +108,7 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 class="text-xl font-bold tracking-tight text-navy-900 text-balance sm:text-2xl dark:text-white">{{ page.proof.title }}</h2>
           <p class="mt-2 text-slate-500 dark:text-slate-400">{{ page.proof.text }}</p>
-          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {%- for item in page.proof.items ~%}
             <li class="rounded-xl bg-white px-3 py-4 max-sm:last:odd:col-span-2 ring-1 ring-slate-200 dark:bg-navy-900/40 dark:ring-white/10">
               <span class="block font-semibold text-navy-900 dark:text-white">{{ item.name }}</span>
