@@ -2,7 +2,7 @@
   "require": {
     "aligny/tailwind-builder": "^1.2",
     "cecil/theme-netlify": "^3.0",
-    "cecil/theme-docs": "^7.0",
+    "cecil/theme-docs": "^8.0",
     "cecil/theme-flexsearch": "^1.2",
     "cecil/theme-pwa": "^3.0"
   },
