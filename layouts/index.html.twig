@@ -47,6 +47,7 @@
         {%- set menu = [
           {url: '#features', label: 'Features'|trans},
           {url: '#writing', label: 'Writing mode'|trans},
+          {url: '#pro', label: 'Pro'},
           {url: '#pricing', label: 'Pricing'|trans},
           {url: url('docs'), label: 'Documentation'|trans},
           {url: url('docs/changelog'), label: 'Changelog'|trans},
@@ -190,7 +191,7 @@
         </div>
       </section>
       {#- Pro teaser ~#}
-      <section class="relative overflow-hidden bg-navy-900 py-24 text-navy-100 dark:bg-navy-800">
+      <section id="pro" class="relative overflow-hidden bg-navy-900 py-24 text-navy-100 dark:bg-navy-800">
         <div aria-hidden="true" class="pointer-events-none absolute -top-64 -right-48 size-160 rounded-full bg-gold-300/15 blur-3xl"></div>
         <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
           <div>
