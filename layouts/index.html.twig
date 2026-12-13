@@ -30,8 +30,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {#- color scheme (stored choice or system preference) applied before the first paint, shared with the documentation ~#}
+    {{ include('partials/darkmodetoggle-head.html.twig', {site}, with_context = false) }}
     {{- include('partials/metatags.html.twig') ~}}
-    <meta name="color-scheme" content="light dark">
     {{- html(asset('site.css')) ~}}
   </head>
   <body class="bg-white text-slate-700 antialiased dark:bg-navy-950 dark:text-slate-300">
@@ -64,6 +65,8 @@
           {%- endfor ~%}
         </ul>
         <div class="ml-auto flex items-center gap-3 sm:gap-4 lg:ml-0">
+          {#- styled through the custom properties of the Dark mode toggle theme (its own rules win over the utilities) ~#}
+          {{- include('partials/darkmodetoggle.html.twig', {class: '[--darkmodetoggle-size:1.25rem] [--darkmodetoggle-padding:0.625rem] [--darkmodetoggle-radius:var(--radius-lg)] [--darkmodetoggle-color:var(--color-navy-900)] hover:[--darkmodetoggle-background:var(--color-slate-100)] dark:[--darkmodetoggle-color:var(--color-white)] dark:hover:[--darkmodetoggle-background:color-mix(in_oklab,var(--color-white)_10%,transparent)]'}) ~}}
           {{- include('partials/languages-switcher.html.twig') ~}}
           <a href="#download" class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-navy-700 max-sm:hidden dark:bg-gold-300 dark:text-navy-950 dark:hover:bg-gold-200">{% trans %}Download{% endtrans %}</a>
           {#- Burger button: toggles the mobile menu ~#}

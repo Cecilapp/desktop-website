@@ -2,9 +2,10 @@
   "require": {
     "aligny/tailwind-builder": "^1.2",
     "cecil/theme-netlify": "^3.0",
-    "cecil/theme-docs": "^7.0",
+    "cecil/theme-docs": "^8.0",
     "cecil/theme-flexsearch": "^1.2",
-    "cecil/theme-pwa": "^3.0"
+    "cecil/theme-pwa": "^3.0",
+    "cecil/theme-darkmodetoggle": "^1.1"
   },
   "config": {
     "process-timeout": 0,
@@ -24,10 +25,10 @@
     "css:docs": "tailwind-builder assets/tailwind-docs.css --output=assets/styles.css --minify",
     "css:watch": "tailwind-builder assets/tailwind.css --output=assets/site.css --watch",
     "css:watch:docs": "tailwind-builder assets/tailwind-docs.css --output=assets/styles.css --watch",
-    "serve": "php cecil.phar serve",
+    "serve": "cecil serve",
     "build": [
       "@css",
-      "php cecil.phar build --optimize"
+      "cecil build --optimize"
     ]
   }
 }

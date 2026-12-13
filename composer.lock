@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a8d912d9a41120d457a13b27a7dd2a22",
+    "content-hash": "7cc9f2299d5b44339ae4795d6d81edef",
     "packages": [
         {
             "name": "aligny/tailwind-builder",
@@ -65,20 +65,73 @@
             "published-time": "2026-10-07T21:39:29+00:00"
         },
         {
-            "name": "cecil/theme-docs",
-            "version": "7.0.0",
+            "name": "cecil/theme-darkmodetoggle",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Cecilapp/theme-docs.git",
-                "reference": "0cf5b071cfe0c1507d86ce00f34c2c12f1948bb4"
+                "url": "https://github.com/Cecilapp/theme-darkmodetoggle.git",
+                "reference": "212eb8d2a1f90e61de1c890ea20b1d088df56648"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Cecilapp/theme-docs/zipball/0cf5b071cfe0c1507d86ce00f34c2c12f1948bb4",
-                "reference": "0cf5b071cfe0c1507d86ce00f34c2c12f1948bb4",
+                "url": "https://api.github.com/repos/Cecilapp/theme-darkmodetoggle/zipball/212eb8d2a1f90e61de1c890ea20b1d088df56648",
+                "reference": "212eb8d2a1f90e61de1c890ea20b1d088df56648",
                 "shasum": ""
             },
             "require": {
+                "cecil/theme-installer": "^1.4|^2.0"
+            },
+            "type": "cecil-theme",
+            "extra": {
+                "name": "darkmodetoggle",
+                "branch-alias": {
+                    "dev-master": "1.x-dev"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Cecil component theme Dark mode toggle",
+            "keywords": [
+                "cecil",
+                "color scheme",
+                "dark mode",
+                "theme"
+            ],
+            "support": {
+                "issues": "https://github.com/Cecilapp/theme-darkmodetoggle/issues",
+                "source": "https://github.com/Cecilapp/theme-darkmodetoggle/tree/1.1.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/ArnaudLigny",
+                    "type": "github"
+                },
+                {
+                    "url": "https://opencollective.com/cecil",
+                    "type": "open_collective"
+                }
+            ],
+            "time": "2026-12-13T01:33:06+00:00",
+            "published-time": "2026-12-13T01:33:19+00:00"
+        },
+        {
+            "name": "cecil/theme-docs",
+            "version": "8.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Cecilapp/theme-docs.git",
+                "reference": "cb8182f4540db6dfe25cfdb71640e81287423b15"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Cecilapp/theme-docs/zipball/cb8182f4540db6dfe25cfdb71640e81287423b15",
+                "reference": "cb8182f4540db6dfe25cfdb71640e81287423b15",
+                "shasum": ""
+            },
+            "require": {
+                "cecil/theme-darkmodetoggle": "^1.0",
                 "cecil/theme-installer": "^1.0||^2.0"
             },
             "require-dev": {
@@ -107,7 +160,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Cecilapp/theme-docs/issues",
-                "source": "https://github.com/Cecilapp/theme-docs/tree/7.0.0"
+                "source": "https://github.com/Cecilapp/theme-docs/tree/8.0.0"
             },
             "funding": [
                 {
@@ -119,8 +172,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-09T21:45:58+00:00",
-            "published-time": "2026-11-09T21:53:58+00:00"
+            "time": "2026-12-13T01:02:17+00:00",
+            "published-time": "2026-12-13T01:03:13+00:00"
         },
         {
             "name": "cecil/theme-flexsearch",
