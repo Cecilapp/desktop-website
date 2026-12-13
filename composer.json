@@ -24,10 +24,10 @@
     "css:docs": "tailwind-builder assets/tailwind-docs.css --output=assets/styles.css --minify",
     "css:watch": "tailwind-builder assets/tailwind.css --output=assets/site.css --watch",
     "css:watch:docs": "tailwind-builder assets/tailwind-docs.css --output=assets/styles.css --watch",
-    "serve": "php cecil.phar serve",
+    "serve": "cecil serve",
     "build": [
       "@css",
-      "php cecil.phar build --optimize"
+      "cecil build --optimize"
     ]
   }
 }

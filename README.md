@@ -12,7 +12,7 @@ Website and documentation of [Cecil Desktop](https://github.com/Cecilapp/Desktop
 - `pages/docs/`: the documentation (`/docs/`), rendered with the [Docs](https://github.com/Cecilapp/theme-docs), [Dark mode toggle](https://github.com/Cecilapp/theme-darkmodetoggle) and [FlexSearch](https://github.com/Cecilapp/theme-flexsearch) themes, styled with the brand colors by `assets/tailwind-docs.css`; a feature of the homepage links to its page with `docs` (a page ID, e.g. `docs/content`)
 - `pages/docs/12-changelog.md`: the changelog (`/docs/changelog/`, layout `layouts/changelog.html.twig`), from the notes of the published releases of the app: its `release.yml` workflow exports them as `releases.json` next to the update files (`download.manifests`), then builds the site again. Each version has an anchor (`#v1.2.3`), opened by **Help › What's New** in the app
 
-To test the changelog locally, serve a `releases.json` (`[{version, date, body}]`, newest first) and point the build at it: `CECIL_DOWNLOAD_MANIFESTS=http://127.0.0.1:8099/ php cecil.phar build`.
+To test the changelog locally, serve a `releases.json` (`[{version, date, body}]`, newest first) and point the build at it: `CECIL_DOWNLOAD_MANIFESTS=http://127.0.0.1:8099/ cecil build`.
 
 ## Netlify
 
@@ -29,11 +29,10 @@ The Netlify functions (`netlify/functions/`) are documented in [docs/README.md](
 
 ## Development
 
-Requirements: PHP 8.3+ and Composer.
+Requirements: PHP 8.3+, Composer and [Cecil](https://cecil.app) (the `cecil` command in the `PATH`).
 
 ```bash
 composer install
-curl -LO https://cecil.app/cecil.phar
 ```
 
 Compile the CSS and preview the site (in two terminals):
