@@ -4,7 +4,7 @@ title: Cecil Desktop
 hero:
   news: # pill above the title (optional), e.g. the latest release
     badge: New
-    text: "0.24: a form for the schemas of your pages, and Twig page models"
+    text: A form for the schemas of your pages, and Twig page models
     page: docs/changelog
     anchor: v0.24.0
   title: From Markdown to live site, <span class="text-gold-400">in one click</span>.

@@ -4,7 +4,7 @@ title: Cecil Desktop
 hero:
   news: # pastille au-dessus du titre (optionnelle), p. ex. la dernière version
     badge: Nouveau
-    text: "0.24 : un formulaire pour les schémas de vos pages, et des modèles de pages en Twig"
+    text: Un formulaire pour les schémas de vos pages, et des modèles de pages en Twig
     page: docs/changelog
     anchor: v0.24.0
   title: Du Markdown au site en ligne, <span class="text-gold-400">en un clic</span>.
