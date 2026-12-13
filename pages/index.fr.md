@@ -17,7 +17,7 @@ hero:
 
 # ce avec quoi l'application travaille : hébergeurs et forges Git (noms seuls, sans logos de marque)
 proof:
-  title: Publiez là où vos sites vivent déjà.
+  title: Publiez là où sont déjà vos sites.
   text: Directement via les API des hébergeurs, sans aucun CLI à installer.
   items:
     - name: Netlify
@@ -39,7 +39,7 @@ proof:
 
 intro:
   eyebrow: Une app, tout le cycle
-  title: Tout ce que fait Cecil, sous la main.
+  title: Tout ce que sait faire Cecil, sans quitter l'app.
   text: Logs de build, preview en direct, éditeur Markdown et déploiements dans une seule fenêtre. La configuration brute et les logs détaillés restent visibles.
 
 # empilées : titre et texte au-dessus, capture pleine largeur dessous (optionnelle)
