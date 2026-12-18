@@ -7,6 +7,7 @@ const SITE = 'arnaudligny.fr', PAGE = 'a-propos.md', PARAGRAPH = 'Ce site web a 
 const APP = process.env.APP ?? 'http://127.0.0.1:8100';
 
 const { chromium } = require('playwright-core');
+const { recorder, union, clipTime, render } = require('./camera.cjs');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const dark = process.argv.includes('dark'), suffix = dark ? '.dark' : '';
@@ -68,13 +69,8 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   };
 
   // camera: the areas to zoom on (CSS pixels of the 1280×800 viewport, null for the whole window), applied when editing
-  const cams = [];
-  const camera = (rect, dur = 0.9) => cams.push({ t: Date.now() / 1000, rect, dur });
+  const { cams, camera } = recorder();
   const box = async locator => { const b = await locator.boundingBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; };
-  const union = (...rs) => {
-    const x = Math.min(...rs.map(r => r.x)), y = Math.min(...rs.map(r => r.y));
-    return { x, y, w: Math.max(...rs.map(r => r.x + r.w)) - x, h: Math.max(...rs.map(r => r.y + r.h)) - y };
-  };
 
   // screencast
   const s = await page.context().newCDPSession(page);
@@ -123,54 +119,11 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   await emu.send('Emulation.setEmulatedMedia', { features: [] });
   await b.close().catch(() => {});
 
-  // edit: real time, idle gaps capped, the last frame held
+  // edit: real time, idle gaps capped, the last frame held; zoomed on the areas of the camera (camera.cjs)
   const fr = frames.filter(f => f.t >= start && f.t <= end);
   const durs = fr.map((f, i) => i + 1 === fr.length ? 1.5 : Math.min(fr[i + 1].t - f.t, 0.8));
   const at = []; durs.reduce((c, d, i) => (at[i] = c) + d, 0);
-  // time of the clip of a moment of the recording
-  const clipTime = t => { let i = fr.findLastIndex(f => f.t <= t); if (i < 0) i = 0; return at[i] + Math.min(Math.max(t - fr[i].t, 0), durs[i]); };
-  await edit(fr, at, at.at(-1) + durs.at(-1), cams.map(c => ({ ...c, t: clipTime(c.t) })));
+  const time = clipTime(fr, at, durs);
+  await render({ dir: path.join(out, 'frames'), frames: fr, at, durs, cams: cams.map(c => ({ ...c, t: time(c.t) })),
+    buttons: path.join(__dirname, `window-buttons${suffix}.png`), out: path.resolve(__dirname, '..', 'assets', 'videos', `assistant${suffix}.mp4`) });
 })().catch(e => { console.error(e); process.exit(1); });
-
-// renders the clip at 30 fps, each frame cropped to the camera (eased moves between its areas, at most ×2), with the
-// window buttons of window-buttons[.dark].png (drawn by Electron, missing from the screencast), then encodes it
-async function edit(fr, at, duration, cams) {
-  const { execFile } = require('child_process');
-  const run = args => new Promise((ok, ko) => execFile('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], e => e ? ko(e) : ok()));
-  const W = 1280, H = 800, FULL = { x: 0, y: 0, w: W, h: H };
-  // an area at the ratio of the window, with a margin, inside the window
-  const frame = r => {
-    if (!r) return FULL;
-    let w = Math.max(r.w + 80, (r.h + 80) * W / H, W / 2); w = Math.min(w, W); const h = w * H / W;
-    const x = Math.min(Math.max(r.x + r.w / 2 - w / 2, 0), W - w), y = Math.min(Math.max(r.y + r.h / 2 - h / 2, 0), H - h);
-    return { x, y, w, h };
-  };
-  const ease = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
-  const camAt = t => {
-    let cur = FULL;
-    for (const c of cams) {
-      if (t < c.t) break;
-      const to = frame(c.rect), k = ease(Math.min((t - c.t) / c.dur, 1)), from = cur;
-      cur = Object.fromEntries(['x', 'y', 'w', 'h'].map(p => [p, from[p] + (to[p] - from[p]) * k]));
-    }
-    return cur;
-  };
-  const dir = path.join(out, 'edited'); fs.mkdirSync(dir, { recursive: true });
-  const [sw] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', path.join(out, 'frames', fr[0].file)]).toString().trim().split(',').map(Number);
-  const k = 2 * sw / W; // crop at twice the size of the frames: half-pixel moves, smoother
-  const buttons = path.join(__dirname, `window-buttons${suffix}.png`);
-  const n = Math.ceil(duration * 30), jobs = [];
-  for (let i = 0; i < n; i++) {
-    const t = i / 30, src = fr[Math.max(at.findLastIndex(a => a <= t), 0)].file, c = camAt(t);
-    const [x, y, w, h] = [c.x, c.y, c.w, c.h].map(v => Math.round(v * k));
-    jobs.push(() => run(['-i', path.join(out, 'frames', src), '-i', buttons, '-filter_complex',
-      `[1:v]scale=${Math.round(136 * sw / W)}:${Math.round(36 * sw / W)}:flags=lanczos[b];[0:v][b]overlay=W-w:0,scale=iw*2:ih*2:flags=lanczos,crop=${w}:${h}:${x}:${y},scale=${W}:${H}:flags=lanczos`,
-      '-frames:v', '1', path.join(dir, `e${String(i).padStart(5, '0')}.png`)]));
-  }
-  for (let i = 0; i < jobs.length; i += 8) { await Promise.all(jobs.slice(i, i + 8).map(j => j())); process.stdout.write(`\r${Math.min(i + 8, n)}/${n} frames`); }
-  console.log();
-  const video = path.resolve(__dirname, '..', 'assets', 'videos', `assistant${suffix}.mp4`);
-  execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', '30', '-i', path.join(dir, 'e%05d.png'), '-an', '-vf', 'format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '24', '-profile:v', 'high', '-movflags', '+faststart', video], { stdio: 'inherit' });
-  console.log(video);
-}
