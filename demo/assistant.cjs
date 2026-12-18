@@ -7,6 +7,7 @@ const SITE = 'arnaudligny.fr', PAGE = 'a-propos.md', PARAGRAPH = 'Ce site web a 
 const APP = process.env.APP ?? 'http://127.0.0.1:8100';
 
 const { chromium } = require('playwright-core');
+const { recorder, union, clipTime, render } = require('./camera.cjs');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const dark = process.argv.includes('dark'), suffix = dark ? '.dark' : '';
@@ -32,6 +33,11 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   if (await labelled('Editor').count()) { await labelled('Editor').click(); await sleep(400); }
   if (await labelled('Collapse all folders').count()) { await labelled('Collapse all folders').click(); await sleep(500); }
   if (await labelled('Show the front matter and the outline').count()) { await labelled('Show the front matter and the outline').click(); await sleep(800); }
+  // the Output panel hidden (restored at the end), the pointer parked in the title bar: no tooltip
+  const outputOpen = !!await page.locator('section.output.output-open').count();
+  const toggleOutput = async () => { await labelled('Show or hide the output').click(); await sleep(600); };
+  if (outputOpen) await toggleOutput();
+  await page.mouse.move(600, 18); await sleep(400);
 
   // the cursor, drawn in the page (the real mouse is not recorded)
   let cur = { x: 900, y: 600 };
@@ -62,6 +68,10 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
     await page.mouse.click(x, y, { clickCount: clicks }); await sleep(after);
   };
 
+  // camera: the areas to zoom on (CSS pixels of the 1280×800 viewport, null for the whole window), applied when editing
+  const { cams, camera } = recorder();
+  const box = async locator => { const b = await locator.boundingBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; };
+
   // screencast
   const s = await page.context().newCDPSession(page);
   let n = 0; const frames = [];
@@ -75,14 +85,28 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   const start = Date.now() / 1000;
   await sleep(1200);
 
-  // the paragraph selected (a triple click selects its line), then Assistant › Rephrase
-  await clickOn(page.locator('.cm-line', { hasText: PARAGRAPH }).first(), { dx: 120, clicks: 3, after: 700 });
+  // the paragraph selected (a triple click selects its line), then Assistant › Rephrase: zoom on the paragraph and the
+  // toolbar, with room below the Assistant button for its menu
+  const paragraph = page.locator('.cm-line', { hasText: PARAGRAPH }).first();
+  const p = await box(paragraph), a = await box(labelled('Assistant'));
+  camera(union(p, a, { x: a.x, y: a.y, w: a.w, h: 240 }));
+  await clickOn(paragraph, { dx: 120, clicks: 3, after: 700 });
   await clickOn(labelled('Assistant'), { after: 700 });
   await clickOn(page.locator('[role=menu] button:visible, ui-menu button:visible', { hasText: 'Rephrase' }).first(), { after: 300 });
-  // streamed, then shown as a diff
-  await page.locator('button:visible', { hasText: 'Accept' }).first().waitFor({ timeout: 20000 });
-  await sleep(3000);
-  await clickOn(page.locator('button:visible', { hasText: 'Accept' }).first(), { after: 2200 });
+  // streamed, then shown as a diff: zoom on the paragraph and its proposal (the block holding Accept)
+  const accept = page.locator('button:visible', { hasText: 'Accept' }).first();
+  await accept.waitFor({ timeout: 20000 });
+  await sleep(400);
+  const proposal = await accept.evaluate(el => {
+    let e = el; while (e.parentElement && e.getBoundingClientRect().height < 100) e = e.parentElement;
+    const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height };
+  });
+  camera(union(await box(paragraph), proposal), 0.8);
+  await sleep(2600);
+  await clickOn(accept, { after: 1400 });
+  // back to the whole window, as in the screenshot under the clip (the loop starts there)
+  camera(null, 1.0);
+  await sleep(2000);
   const end = Date.now() / 1000;
   await s.send('Page.stopScreencast');
   await sleep(300);
@@ -90,23 +114,16 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   // not saved: the change undone, the cursor removed
   await page.locator('.cm-content').first().click(); await page.keyboard.press('Control+z'); await sleep(500);
   await page.evaluate(() => { document.getElementById('demo-cursor')?.remove(); document.getElementById('demo-ripple')?.remove(); });
+  if (outputOpen) await toggleOutput();
   await emu.send('Emulation.clearDeviceMetricsOverride');
   await emu.send('Emulation.setEmulatedMedia', { features: [] });
   await b.close().catch(() => {});
 
-  // edit: real time, idle gaps capped, the last frame held; the window buttons of window-buttons[.dark].png
+  // edit: real time, idle gaps capped, the last frame held; zoomed on the areas of the camera (camera.cjs)
   const fr = frames.filter(f => f.t >= start && f.t <= end);
-  let list = 'ffconcat version 1.0\n';
-  fr.forEach((f, i) => {
-    const dur = i + 1 === fr.length ? 1.5 : Math.min(fr[i + 1].t - f.t, 0.8);
-    list += `file 'frames/${f.file}'\nduration ${dur.toFixed(4)}\n`;
-  });
-  list += `file 'frames/${fr.at(-1).file}'\n`;
-  fs.writeFileSync(path.join(out, 'list.txt'), list);
-  const video = path.resolve(__dirname, '..', 'assets', 'videos', `assistant${suffix}.mp4`);
-  const vf = '[0:v]fps=30,scale=1280:800:flags=lanczos,format=rgb24[v];[1:v]scale=136:36:flags=lanczos[b];[v][b]overlay=1280-overlay_w:0,format=yuv420p';
-  execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(out, 'list.txt'),
-    '-i', path.join(__dirname, `window-buttons${suffix}.png`), '-filter_complex', vf, '-an',
-    '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '24', '-profile:v', 'high', '-movflags', '+faststart', video], { stdio: 'inherit' });
-  console.log(video);
+  const durs = fr.map((f, i) => i + 1 === fr.length ? 1.5 : Math.min(fr[i + 1].t - f.t, 0.8));
+  const at = []; durs.reduce((c, d, i) => (at[i] = c) + d, 0);
+  const time = clipTime(fr, at, durs);
+  await render({ dir: path.join(out, 'frames'), frames: fr, at, durs, cams: cams.map(c => ({ ...c, t: time(c.t) })),
+    buttons: path.join(__dirname, `window-buttons${suffix}.png`), out: path.resolve(__dirname, '..', 'assets', 'videos', `assistant${suffix}.mp4`) });
 })().catch(e => { console.error(e); process.exit(1); });
