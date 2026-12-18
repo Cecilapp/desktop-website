@@ -80,7 +80,8 @@ features:
     screenshot:
       image: images/screenshots/publish.png
       alt: Cible de publication Netlify, avec l'historique des déploiements
-  - kicker: Assister · Pro
+  - id: assistant # anchor of the main menu
+    kicker: Assister · Pro
     title: Un assistant IA qui vous laisse le dernier mot
     docs: docs/assistant
     text: "Corrigez, reformulez, raccourcissez ou traduisez un passage, écrivez à partir d'une consigne, ou discutez de la page avec l'assistant. Chaque proposition est présentée en comparaison, et rien n'est écrit sans votre accord."
