@@ -9,6 +9,7 @@ const LINE = '* les pages sont éditées avec [Cecil Desktop](https://desktop.ce
 const FORM_PAGE = 'cv.md', BLOCK = 'Compétences', SKILL = 'Claude Code', LEVEL = '90'; // a page without text: it opens in the Form view
 
 const { chromium } = require('playwright-core');
+const { recorder, union } = require('./camera.cjs');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const out = process.argv[2], opts = process.argv.slice(3), dark = opts.includes('dark'), dry = opts.includes('dry');
@@ -18,6 +19,9 @@ const APP = 'http://127.0.0.1:8100';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const marks = [];
 const mark = name => { marks.push({ name, t: Date.now() / 1000 }); console.log('mark', name); };
+// camera: the areas zoomed on by make.cjs (camera.cjs); R: a rectangle of rectOf() as {x, y, w, h}
+const { cams, camera } = recorder();
+const R = r => ({ x: r.x, y: r.y, w: r.width, h: r.height });
 
 const CURSOR = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.3-4.1 2.8 6.4 3.1-1.4-2.8-6.3h6z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
 
@@ -114,31 +118,43 @@ const CURSOR = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" v
   await clickOn({ sel: `.site-card[data-id="${before.site}"] a` }, { ms: 900, after: 1800 });
   // 2. open the page, from the latest pages
   await clickOn({ sel: `button[title="${PAGE}"]` }, { after: 2200 });
-  // 3. edit: last (empty) line
+  // 3. edit: last (empty) line, zoomed on the editor around it
+  const line = R(await rectOf('.cm-content .cm-line', null, 'last')), editor = R(await rectOf('.cm-editor'));
+  camera({ x: editor.x, y: line.y - 110, w: editor.w, h: 240 });
   await clickOn({ sel: '.cm-content .cm-line', pick: 'last' }, { dx: 20, after: 300 });
   mark('type');
   await page.keyboard.type(LINE, { delay: 28 });
   await sleep(1200);
   mark('typed');
-  // 4. save
+  // 4. save: the typed line and the Save button
+  camera(union(R(await rectOf('.cm-content .cm-line', null, 'last')), R(await rectOf('button[data-action="save"]'))), 0.8);
   await clickOn({ sel: 'button[data-action="save"]' }, { after: 1500 });
-  // 5. the CV, in the Form view: its outline goes to the skills, one of them is unfolded and its level changed
+  // 5. the CV (the whole window), in the Form view: its outline goes to the skills, one of them is unfolded and its level changed
+  camera(null, 0.8);
   await clickOn({ sel: `[data-tree-item][data-path="${FORM_PAGE}"]` }, { after: 2200 });
   mark('form');
   await clickOn({ sel: '#pane-outline button.outline-item', text: BLOCK }, { after: 1200 });
+  // the skill scrolled to the middle (room below for its fields), then zoomed on, then on its level
+  await page.evaluate(t => [...document.querySelectorAll('button.row-summary')].find(e => e.offsetParent && e.innerText.trim() === t)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), SKILL);
+  await sleep(900);
+  const skill = R(await rectOf('button.row-summary', SKILL));
+  camera({ x: skill.x, y: skill.y, w: skill.w, h: 220 });
   await clickOn({ sel: 'button.row-summary', text: SKILL }, { after: 900 });
   const level = await rectOf('input[name$=".level"]');
+  camera(union(R(await rectOf('button.row-summary', SKILL)), R(level)), 0.7);
   await clickOn({ sel: 'input[name$=".level"]' }, { dx: Math.min(80, level.width / 2), after: 300 });
   await page.keyboard.press('Control+A'); await sleep(300);
   await page.keyboard.type(LEVEL, { delay: 180 });
   await sleep(1000);
-  // 6. save
+  // 6. save: the level and the Save button, then the whole window
+  camera(union(R(level), R(await rectOf('button[data-action="save"]'))), 0.8);
   await clickOn({ sel: 'button[data-action="save"]' }, { after: 1500 });
+  camera(null, 0.9); await sleep(900);
   mark('saved');
   if (dry) {
     await s.send('Page.stopScreencast');
     marks.push({ name: 'end', t: Date.now() / 1000 });
-    fs.writeFileSync(path.join(out, 'timeline.json'), JSON.stringify({ frames, marks }, null, 1));
+    fs.writeFileSync(path.join(out, 'timeline.json'), JSON.stringify({ frames, marks, cams }, null, 1));
     await page.screenshot({ path: path.join(out, 'dry.png') });
     await restore(); console.log('dry run: pages saved (revert them), nothing published, frames', frames.length); process.exit(0);
   }
@@ -160,7 +176,7 @@ const CURSOR = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" v
   mark('end');
   await s.send('Page.stopScreencast');
   await sleep(300);
-  fs.writeFileSync(path.join(out, 'timeline.json'), JSON.stringify({ frames, marks }, null, 1));
+  fs.writeFileSync(path.join(out, 'timeline.json'), JSON.stringify({ frames, marks, cams }, null, 1));
   console.log('frames', frames.length);
   await page.screenshot({ path: path.join(out, 'end.png') });
   await restore();

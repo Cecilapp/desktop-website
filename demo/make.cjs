@@ -2,12 +2,14 @@
 // usage: node make.cjs <recdir> [light|dark] [raw]
 // - output: ../assets/videos/demo.mp4 (light) or demo.dark.mp4 (dark); `raw`: real time, in <recdir>/raw.mp4
 // - the window buttons (drawn by Electron, missing from the screencast) are those of window-buttons[.dark].png
+// - zoomed on the areas of the camera noted by record.cjs (camera.cjs); `raw` of a dry run: up to the last Save
 const fs = require('fs'), path = require('path'); const { execFileSync } = require('child_process');
 const [dir, scheme = 'light', raw] = process.argv.slice(2);
 const suffix = scheme === 'dark' ? '.dark' : '';
 const root = path.resolve(__dirname, '..');
 const out = raw ? path.join(dir, 'raw.mp4') : path.join(root, 'assets', 'videos', `demo${suffix}.mp4`);
-const { frames, marks } = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json')));
+const { clipTime, render } = require('./camera.cjs');
+const { frames, marks, cams = [] } = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json')));
 const M = Object.fromEntries(marks.map(m => [m.name, m.t]));
 
 // segments [from, to, mode]: mode > 0 = target duration (s), mode < 0 = speed factor (idle gaps capped), null = real time
@@ -20,7 +22,7 @@ const segs = raw ? [[M.start, M.end, null]] : [
 const CAP = raw ? Infinity : 0.7, HOLD_END = 1.5;
 const segOf = t => segs.find(([a, b]) => t >= a && t < b) || segs.at(-1);
 const fr = frames.filter(f => f.t >= M.start);
-let list = 'ffconcat version 1.0\n', total = 0;
+const durs = [];
 fr.forEach((f, i) => {
   const last = i + 1 === fr.length;
   const nt = last ? M.end : fr[i + 1].t;
@@ -29,16 +31,11 @@ fr.forEach((f, i) => {
   if (d != null && d > 0) dur = dur * d / (b - a);
   else { if (!last && f.t > M.start + 1.6) dur = Math.min(dur, CAP); if (d < 0) dur /= -d; }
   if (last && !raw) dur = HOLD_END;
-  dur = Math.max(dur, 0); total += dur;
-  list += `file 'frames/${f.file}'\nduration ${dur.toFixed(4)}\n`;
+  durs.push(Math.max(dur, 0));
 });
-list += `file 'frames/${fr.at(-1).file}'\n`;
-fs.writeFileSync(path.join(dir, 'list.txt'), list);
+const at = []; const total = durs.reduce((c, d, i) => (at[i] = c) + d, 0);
 console.log('duration', total.toFixed(2), 's');
+const time = clipTime(fr, at, durs);
+render({ dir: path.join(dir, 'frames'), frames: fr, at, durs, cams: cams.map(c => ({ ...c, t: time(c.t) })),
+  buttons: path.join(__dirname, `window-buttons${suffix}.png`), out }).catch(e => { console.error(e); process.exit(1); });
 
-const ff = args => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
-const buttons = path.join(__dirname, `window-buttons${suffix}.png`);
-const vf = '[0:v]fps=30,scale=1280:800:flags=lanczos,format=rgb24[v];[1:v]scale=136:36:flags=lanczos[b];[v][b]overlay=1280-overlay_w:0,format=yuv420p';
-ff(['-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-i', buttons, '-filter_complex', vf, '-an',
-  '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '24', '-profile:v', 'high', '-movflags', '+faststart', out]);
-console.log(out);
