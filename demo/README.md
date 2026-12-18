@@ -6,7 +6,7 @@ Scenario (`record.cjs`), in Writing mode: Sites → open `SITE` → Home → `PA
 
 ## Requirements
 
-- Cecil Desktop installed (`%LOCALAPPDATA%\Programs\cecil-desktop`), with the arnaudligny.fr site, opened in Writing mode, and its "Production" target
+- Cecil Desktop installed (`%LOCALAPPDATA%\Programs\cecil-desktop`, or from the Microsoft Store: `launch.ps1` then starts the executable of its package), with the arnaudligny.fr site, opened in Writing mode, and its "Production" target
 - Node.js, PHP (reads the app's SQLite database), ffmpeg (libx264)
 - `npm install` in this folder
 
