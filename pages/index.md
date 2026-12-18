@@ -80,7 +80,8 @@ features:
     screenshot:
       image: images/screenshots/publish.png
       alt: Netlify publishing target, with the deployments history
-  - kicker: Assist · Pro
+  - id: assistant # anchor of the main menu
+    kicker: Assist · Pro
     title: An AI assistant that leaves you the last word
     docs: docs/assistant
     text: Correct, rephrase, shorten or translate a passage, write from an instruction, or discuss the page with the assistant. Every proposal is shown as a diff, and nothing is written until you accept it.

@@ -46,8 +46,8 @@
         </a>
         {%- set menu = [
           {url: '#features', label: 'Features'|trans},
+          {url: '#assistant', label: 'AI assistant'|trans},
           {url: '#writing', label: 'Writing mode'|trans},
-          {url: '#pro', label: 'Pro'},
           {url: '#pricing', label: 'Pricing'|trans},
           {url: url('docs'), label: 'Documentation'|trans},
           {url: url('docs/changelog'), label: 'Changelog'|trans},
@@ -129,7 +129,7 @@
         </div>
         <div class="mt-20 space-y-24">
           {%- for feature in page.features ~%}
-          <article>
+          <article{% if feature.id is defined %} id="{{ feature.id }}"{% endif %}>
             <div class="grid gap-6 lg:grid-cols-5 lg:gap-14">
               <div class="lg:col-span-2">
                 {%- if feature.kicker is defined ~%}
