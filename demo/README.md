@@ -78,6 +78,8 @@ Notes:
 
 `assistant.cjs` records the clip of the AI assistant feature of the home page (`assets/videos/assistant[.dark].mp4`, played over its `assistant` screenshot): the Content editor on `PAGE` of `SITE`, its first paragraph selected, **Assistant › Rephrase**, the proposal streamed and shown as a diff, then **Accept**. The change is undone at the end and the page is not saved. Like the `assistant` screenshot, it needs the assistant pointed at a model: a fake one on this computer, answering a rephrasing of the paragraph slowly enough to see it streamed (do not spend a real key).
 
+The clip zooms on what is used: the paragraph and the toolbar (selection, menu of the assistant), then the paragraph and its proposal (diff, **Accept**), then back to the whole window, as in the screenshot under the clip, where the loop starts. The areas are measured in the app during the recording (`camera()`), then each frame is cropped with ffmpeg (eased moves, at most ×2), with the Output panel hidden and the pointer parked in the title bar at the start.
+
 ```sh
 npm run launch           # or the dev app of Cecil Desktop with CECIL_DESKTOP_DEBUG_PORT=9333 (then DATABASE=<its database/nativephp.sqlite>)
 node assistant.cjs       # light → ../assets/videos/assistant.mp4
