@@ -159,19 +159,28 @@ pro:
   title: Pensé pour les sites de vos clients.
   text: "Choisissez 5 sites Pro : ils profitent de l'assistant IA, de plusieurs cibles de publication, des diagnostics SEO et liens et du profil de rédaction complet. Vos autres sites restent gratuits, sans limite."
   link: Voir les tarifs
-  items:
+  items: # chacune mène à son détail : une section de cette page (`anchor` seul) ou une page de la documentation (`page`, et `anchor`)
     - title: 5 sites Pro
       text: Au choix, réattribuables
+      page: docs/pro
+      anchor: sites-pro
     - title: Assistant IA
       text: Votre clé, ou un modèle local
+      anchor: assistant
     - title: Cibles multiples
       text: Production, recette…
+      page: docs/publishing
     - title: SEO et liens
       text: Diagnostics complets
+      page: docs/build-preview-diagnosis
+      anchor: diagnostic
     - title: Schéma de pages
       text: Formulaire du front matter
+      page: docs/content
+      anchor: schema-de-pages
     - title: Profil de rédaction
       text: Sections, droits, cibles partagées
+      anchor: writing
 
 more:
   title: Et tout ce que vous attendez.

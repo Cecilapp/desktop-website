@@ -159,19 +159,28 @@ pro:
   title: Made for your clients' sites.
   text: "Choose 5 Pro sites: they get the AI assistant, several publishing targets, the SEO and links diagnostics and the full writing profile. Your other sites stay free, without limit."
   link: See the pricing
-  items:
+  items: # each one links to its detail: a section of this page (`anchor` alone) or a page of the documentation (`page`, and `anchor`)
     - title: 5 Pro sites
       text: Of your choice, reassignable
+      page: docs/pro
+      anchor: pro-sites
     - title: AI assistant
       text: Your key, or a local model
+      anchor: assistant
     - title: Several targets
       text: Production, staging…
+      page: docs/publishing
     - title: SEO and links
       text: Full diagnostics
+      page: docs/build-preview-diagnosis
+      anchor: diagnosis
     - title: Pages schema
       text: Form of the front matter
+      page: docs/content
+      anchor: pages-schema
     - title: Writing profile
       text: Sections, rights, shared targets
+      anchor: writing
 
 more:
   title: And everything you expect.
