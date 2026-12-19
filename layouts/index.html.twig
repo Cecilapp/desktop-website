@@ -245,9 +245,20 @@
           </div>
           <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {%- for item in page.pro.items ~%}
-            <li class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-              <span class="block font-semibold text-white">{{ item.title }}</span>
-              <span class="mt-1.5 block text-sm text-navy-200">{{ item.text }}</span>
+            {#- link to the detail: a section of this page (`anchor` alone) or a page (`page`, and `anchor`) #}
+            {%- set href = item.page is defined ? url(item.page) ~ (item.anchor is defined ? '#' ~ item.anchor) : (item.anchor is defined ? '#' ~ item.anchor : null) ~%}
+            <li>
+              {%- if href ~%}
+              <a href="{{ href }}" class="block h-full rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 hover:bg-white/10 hover:ring-gold-300/40">
+                <span class="block font-semibold text-white">{{ item.title }}</span>
+                <span class="mt-1.5 block text-sm text-navy-200">{{ item.text }}</span>
+              </a>
+              {%- else ~%}
+              <div class="h-full rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+                <span class="block font-semibold text-white">{{ item.title }}</span>
+                <span class="mt-1.5 block text-sm text-navy-200">{{ item.text }}</span>
+              </div>
+              {%- endif ~%}
             </li>
             {%- endfor ~%}
           </ul>

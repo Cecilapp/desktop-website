@@ -138,11 +138,14 @@ pro:
     items:
       type: list
       label: Benefits
+      description: "Each one can link to its detail: a section of the homepage (Anchor alone) or a page (Linked page, and Anchor)"
       items:
         type: map
         fields:
           title: { type: string, required: true, label: Title }
           text: { type: string, label: Text }
+          page: { type: string, label: Linked page, description: "Page ID, e.g. docs/pro" }
+          anchor: { type: string, label: Anchor, description: "Without #, e.g. assistant", pattern: '[A-Za-z0-9._-]+' }
 
 more:
   type: map
