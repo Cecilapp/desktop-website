@@ -80,21 +80,6 @@ features:
     screenshot:
       image: images/screenshots/publish.png
       alt: Netlify publishing target, with the deployments history
-  - id: assistant # anchor of the main menu
-    kicker: Assist · Pro
-    title: An AI assistant that leaves you the last word
-    docs: docs/assistant
-    text: Correct, rephrase, shorten or translate a passage, write from an instruction, or discuss the page with the assistant. Every proposal is shown as a diff, and nothing is written until you accept it.
-    points:
-      - Your own key (Anthropic, OpenAI, Mistral…) or a model on your computer (Ollama, LM Studio)
-      - No Cecil Desktop server in between, keys in the system keychain
-      - Proposals for the title, the description, the terms and the alt text of the images
-      - A writing guide for the site, followed by the assistant
-      - Turned off per site, for content that must not leave the computer
-    screenshot:
-      image: images/screenshots/assistant.png
-      video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
-      alt: "Markdown editor with a paragraph rephrased by the AI assistant, its proposal shown as a diff with Accept and Reject"
   - kicker: Sync
     title: Git built in, no Git to install
     docs: docs/git
@@ -132,6 +117,41 @@ writing:
     - icon: user
       title: Free for writers
       text: "No license for the writers: only the site manager needs Pro."
+
+# spotlight of the AI assistant (Pro), after the Writing mode
+assistant:
+  eyebrow: AI assistant
+  badge: Pro
+  title: An AI assistant that leaves you the last word.
+  text: Ask it from the editor, on a passage or on the whole page. Every proposal is shown as a diff, and nothing is written until you accept it.
+  docs: docs/assistant
+  actions:
+    - Correct
+    - Rephrase
+    - Shorten
+    - Translate
+    - Write from an instruction
+    - Discuss the page
+    - Title and description
+    - Terms
+    - Image alt text
+  screenshot:
+    image: images/screenshots/assistant.png
+    video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
+    alt: "Markdown editor with a paragraph rephrased by the AI assistant, its proposal shown as a diff with Accept and Reject"
+  items:
+    - icon: key
+      title: Your key, or a local model
+      text: Anthropic, OpenAI, Mistral… with your own key, or Ollama and LM Studio on your computer.
+    - icon: lock
+      title: No server in between
+      text: Requests go straight to your provider, and keys stay in the system keychain.
+    - icon: document
+      title: A writing guide
+      text: The rules of the site (audience, tone, vocabulary), followed by the assistant.
+    - icon: power
+      title: Off per site
+      text: For content that must not leave the computer.
 
 # teaser of Pro, before the pricing
 pro:
