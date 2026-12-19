@@ -80,21 +80,6 @@ features:
     screenshot:
       image: images/screenshots/publish.png
       alt: Cible de publication Netlify, avec l'historique des déploiements
-  - id: assistant # anchor of the main menu
-    kicker: Assister · Pro
-    title: Un assistant IA qui vous laisse le dernier mot
-    docs: docs/assistant
-    text: "Corrigez, reformulez, raccourcissez ou traduisez un passage, écrivez à partir d'une consigne, ou discutez de la page avec l'assistant. Chaque proposition est présentée en comparaison, et rien n'est écrit sans votre accord."
-    points:
-      - Votre propre clé (Anthropic, OpenAI, Mistral…) ou un modèle sur votre ordinateur (Ollama, LM Studio)
-      - Aucun serveur Cecil Desktop entre les deux, clés dans le trousseau du système
-      - Propositions de titre, de description, de termes et de texte alternatif des images
-      - Un guide de rédaction du site, suivi par l'assistant
-      - Désactivable par site, pour un contenu qui ne doit pas quitter l'ordinateur
-    screenshot:
-      image: images/screenshots/assistant.png
-      video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
-      alt: "Éditeur Markdown avec un paragraphe reformulé par l'assistant IA, sa proposition présentée en comparaison avec Accepter et Rejeter"
   - kicker: Synchroniser
     title: Git intégré, sans Git à installer
     docs: docs/git
@@ -132,6 +117,41 @@ writing:
     - icon: user
       title: Gratuit pour les rédacteurs
       text: "Aucune licence côté rédacteur : seul le responsable a besoin de Pro."
+
+# mise en avant de l'assistant IA (Pro), après le mode Rédaction
+assistant:
+  eyebrow: Assistant IA
+  badge: Pro
+  title: Un assistant IA qui vous laisse le dernier mot.
+  text: "Sollicitez-le depuis l'éditeur, sur un passage ou sur toute la page. Chaque proposition est présentée en comparaison, et rien n'est écrit sans votre accord."
+  docs: docs/assistant
+  actions:
+    - Corriger
+    - Reformuler
+    - Raccourcir
+    - Traduire
+    - Écrire sur consigne
+    - Discuter de la page
+    - Titre et description
+    - Termes
+    - Texte alternatif
+  screenshot:
+    image: images/screenshots/assistant.png
+    video: videos/assistant.mp4 # the screenshot stays the fallback (loading, reduced motion)
+    alt: "Éditeur Markdown avec un paragraphe reformulé par l'assistant IA, sa proposition présentée en comparaison avec Accepter et Rejeter"
+  items:
+    - icon: key
+      title: Votre clé, ou un modèle local
+      text: Anthropic, OpenAI, Mistral… avec votre propre clé, ou Ollama et LM Studio sur votre ordinateur.
+    - icon: lock
+      title: Aucun serveur entre les deux
+      text: Les requêtes partent directement chez votre fournisseur, et les clés restent dans le trousseau du système.
+    - icon: document
+      title: Un guide de rédaction
+      text: Les règles du site (public, ton, vocabulaire), suivies par l'assistant.
+    - icon: power
+      title: Désactivable par site
+      text: Pour un contenu qui ne doit pas quitter l'ordinateur.
 
 # présentation de Pro, avant les tarifs
 pro:

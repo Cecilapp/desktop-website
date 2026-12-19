@@ -98,9 +98,33 @@ writing:
             type: string
             required: true
             label: Icon
-            enum: [build, check, config, desktop, doctor, document, download, git, home, lock, media, plus, preview, sections, share, shortcuts, sites, themes, updates, upload, user, writing]
+            enum: [build, check, config, desktop, doctor, document, download, git, home, key, lock, media, plus, power, preview, sections, share, shortcuts, sites, themes, updates, upload, user, writing]
           title: { type: string, required: true, label: Title }
           text: { type: string, format: markdown, required: true, label: Text }
+
+assistant:
+  type: map
+  required: true
+  label: AI assistant
+  fields:
+    eyebrow: { type: string, required: true, label: Eyebrow }
+    badge: { type: string, label: Badge, description: "Next to the eyebrow, e.g. Pro" }
+    title: { type: string, required: true, label: Title }
+    text: { type: string, format: markdown, required: true, label: Text }
+    docs: { type: string, label: Documentation page, description: "Page ID, e.g. docs/assistant" }
+    actions: { type: list, items: string, label: Actions, description: "Shown as pills, above the screenshot" }
+    screenshot:
+      type: map
+      required: true
+      label: Screenshot
+      fields: *screenshot
+    items:
+      type: list
+      label: Guarantees
+      description: Cards below the screenshot
+      items:
+        type: map
+        fields: *icon_item
 
 pro:
   type: map
