@@ -4,9 +4,9 @@ title: Cecil Desktop
 hero:
   news: # pill above the title (optional), e.g. the latest release
     badge: New
-    text: A form for the schemas of your pages, and Twig page models
+    text: The writer's home picks up where you left off, with quick links
     page: docs/changelog
-    anchor: v0.24.0
+    anchor: v0.25.0
   title: From Markdown to live site, <span class="text-gold-400">in one click</span>.
   text: "A native desktop app to manage and build your static sites. Cecil is embedded: nothing else to install."
   note: Beta, everything is included · Windows 10+ · macOS 12+ (Intel and Apple Silicon) · PHP and Cecil embedded
