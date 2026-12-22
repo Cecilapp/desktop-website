@@ -15,9 +15,10 @@ L'arborescence liste les pages du dossier `pages/`, dossiers en premier. Chaque 
 - une icône d'œil barré pour un **brouillon** (`draft: true` ou `published: false`) ;
 - la **langue** d'une page traduite (par ex. `about.fr.md`) ;
 - la **date** de la page ;
+- une loupe violette pour une page **[à relire](#relecture)** (sa note en infobulle) ;
 - une icône d'alerte rouge si son front matter est **invalide**.
 
-**Filtrer…** cherche dans les chemins et les titres. Le menu **Filtres et tri**, à côté, affiche ou masque les brouillons, n'affiche que les pages d'une langue, et trie les pages de chaque dossier par **Nom du fichier**, **Titre**, **Date** ou **Dernière modification** (les dossiers restent triés par nom) ; le site garde ces choix jusqu'à ce que vous quittiez l'application. Les flèches du clavier déplacent dans l'arborescence, et ouvrent ou ferment les dossiers.
+**Filtrer…** cherche dans les chemins et les titres. Le menu **Filtres et tri**, à côté, affiche ou masque les brouillons, n'affiche que les pages à relire ou que les pages d'une langue, et trie les pages de chaque dossier par **Nom du fichier**, **Titre**, **Date** ou **Dernière modification** (les dossiers restent triés par nom) ; le site garde ces choix jusqu'à ce que vous quittiez l'application. Les flèches du clavier déplacent dans l'arborescence, et ouvrent ou ferment les dossiers.
 
 Faites un clic droit sur une page pour ses actions :
 
@@ -39,7 +40,7 @@ Faites un clic droit sur un dossier pour y créer une page (**Nouvelle page ici�
 
 Glissez une page sur un dossier (ou sur une page de ce dossier) pour l'y déplacer, ou sur l'espace vide sous l'arborescence pour la déplacer à la racine. Un dossier se glisse de la même façon.
 
-Sélectionnez plusieurs pages avec `Ctrl/⌘+clic` (une page de plus) ou `Maj+clic` (une suite de pages) : glissez-les ensemble, ou, depuis leur menu ou le bandeau sous l'arborescence, **Marquer comme brouillons**, **Retirer des brouillons** ou mettez-les à la corbeille (`Suppr`).
+Sélectionnez plusieurs pages avec `Ctrl/⌘+clic` (une page de plus) ou `Maj+clic` (une suite de pages) : glissez-les ensemble, ou, depuis leur menu ou le bandeau sous l'arborescence, **Marquer comme brouillons**, **Retirer des brouillons**, **Demander une relecture**, **Marquer comme relues** ou mettez-les à la corbeille (`Suppr`).
 
 En [mode Rédaction](writing-mode.md), les dossiers des sections du profil ne peuvent pas être renommés, déplacés ou supprimés.
 
@@ -120,6 +121,14 @@ Une variable soumise à une condition (la règle `when` du schéma) n'apparaît 
 Dans la version gratuite, ces variables restent dans **Autres variables (YAML)**, et sont toujours vérifiées ; en [mode Rédaction](writing-mode.md), le formulaire est gratuit.
 
 En mode Gestion, **Modifier le schéma** ouvre le schéma de la page (ou de sa section) dans l'écran Schémas. **Créer le formulaire de ces variables…** ajoute les autres variables de la page au schéma de la page ou de sa section, puis l'ouvre dans l'écran Schémas.
+
+## Relecture
+
+Le rédacteur demande une relecture de la page qu'il écrit : **Plus d'actions** › **Demander une relecture**, dans la barre de l'éditeur. Le champ **À relire** du front matter s'ouvre : écrivez si vous le souhaitez une note pour le relecteur (*Vérifier les chiffres*), puis enregistrez la page.
+
+Le relecteur retrouve les pages à relire à la loupe de l'arborescence (la note en infobulle), au filtre **Pages à relire seulement** du menu **Filtres et tri**, ou au filtre **À relire** de l'[accueil du rédacteur](writing-mode.md). Une fois la page relue, **Plus d'actions** › **Marquer comme relue**, puis enregistrez.
+
+La demande est écrite dans le front matter de la page (`review: true`, ou `review:` suivi de la note) : elle est partagée avec le site, par [Git](git.md) par exemple, et Cecil l'ignore. Une page reste à relire jusqu'à ce qu'elle soit marquée comme relue, quel que soit son statut : la publier ne met pas fin à la relecture. La relecture est gratuite, dans les deux modes ; toute personne qui ouvre le site peut relire une page.
 
 ## Plan
 

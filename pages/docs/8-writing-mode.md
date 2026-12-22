@@ -37,7 +37,7 @@ The **Themes** and **Configuration** sections, the builds, the diagnoses and the
 The home of the writer gathers what they need to pick up their work:
 
 - **Resume**: the last page opened in the editor, in one click;
-- the **pages** of their sections, filtered by **Recent** (the pages opened recently on this computer, the default filter), **Drafts**, **To publish** (the pages changed since your last publication from this computer) or **All** (the latest changed first);
+- the **pages** of their sections, filtered by **Recent** (the pages opened recently on this computer, the default filter), **Drafts**, **To review** (the pages waiting for a [review](content.md#review), with their note; shown when there are some), **To publish** (the pages changed since your last publication from this computer) or **All** (the latest changed first);
 - **quick links**: a new page in each of their sections (**+ page** for the pages at the root), **Media**, **View the site**, and the links added by the manager (see [below](#home-links));
 - where the site stands: the pages to publish, with **Publish**, the changes to [send](git.md), and the result of **Check my pages** (the front matter of every page, checked like Cecil does);
 - **New page**, in the section of their choice.
