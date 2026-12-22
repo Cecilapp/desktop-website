@@ -15,9 +15,10 @@ The tree lists the pages of the `pages/` folder, folders first. Each page shows 
 - an eye-slash icon for a **draft** (`draft: true` or `published: false`);
 - the **language** of a translated page (e.g. `about.fr.md`);
 - the **date** of the page;
+- a violet magnifying glass for a page **[to review](#review)** (its note as a tooltip);
 - a red warning icon if its front matter is **invalid**.
 
-**Filter…** searches the paths and the titles. The **Filters and sorting** menu next to it shows or hides the drafts, shows the pages of one language only, and sorts the pages of each folder by **File name**, **Title**, **Date** or **Last change** (the folders stay sorted by name); the site keeps these choices until you quit the app. The keyboard arrows move in the tree, and open or close the folders.
+**Filter…** searches the paths and the titles. The **Filters and sorting** menu next to it shows or hides the drafts, shows the pages to review only, shows the pages of one language only, and sorts the pages of each folder by **File name**, **Title**, **Date** or **Last change** (the folders stay sorted by name); the site keeps these choices until you quit the app. The keyboard arrows move in the tree, and open or close the folders.
 
 Right-click a page for its actions:
 
@@ -39,7 +40,7 @@ Right-click a folder to create a page (**New page here…**) or a folder (**New 
 
 Drag a page onto a folder (or onto a page of that folder) to move it there, or onto the empty space under the tree to move it to the root. A folder is dragged the same way.
 
-Select several pages with `Ctrl/⌘+click` (one more page) or `Shift+click` (a range of pages): drag them together, or, from their menu or the band under the tree, **Mark as drafts**, **Remove from drafts** or move them to the trash (`Delete`).
+Select several pages with `Ctrl/⌘+click` (one more page) or `Shift+click` (a range of pages): drag them together, or, from their menu or the band under the tree, **Mark as drafts**, **Remove from drafts**, **Request a review**, **Mark as reviewed** or move them to the trash (`Delete`).
 
 In [Writing mode](writing-mode.md), the folders of the sections of the profile can't be renamed, moved or deleted.
 
@@ -120,6 +121,14 @@ A variable with a condition (the `when` rule of the schema) is shown only when i
 In the free version, these variables stay in **Other variables (YAML)**, and are still checked; in [Writing mode](writing-mode.md), the form is free.
 
 In Management mode, **Edit the schema** opens the schema of the page (or of its section) in the Schemas screen. **Create the form of these variables…** adds the other variables of the page to the schema of the page or of its section, then opens it in the Schemas screen.
+
+## Review
+
+A writer asks for a review of the page they are writing: **More actions** › **Request a review**, in the bar of the editor. The **To review** field of the front matter opens: write a note for the reviewer if you want (*Check the figures*), then save the page.
+
+The reviewer finds the pages to review with the magnifying glass of the tree (the note as a tooltip), the **Only the pages to review** filter of the **Filters and sorting** menu, or the **To review** filter of the [writer's home](writing-mode.md). Once the page is read, **More actions** › **Mark as reviewed**, then save.
+
+The request is written in the front matter of the page (`review: true`, or `review:` followed by the note): it is shared with the site, through [Git](git.md) for example, and Cecil ignores it. A page stays to review until it is marked as reviewed, whatever its status: publishing it doesn't end the review. Reviews are free, in both modes; anyone who opens the site can review a page.
 
 ## Outline
 

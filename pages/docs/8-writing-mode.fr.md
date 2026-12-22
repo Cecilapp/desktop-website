@@ -37,7 +37,7 @@ Les sections **Thèmes** et **Configuration**, les builds, les diagnostics et le
 L'accueil du rédacteur rassemble ce dont il a besoin pour reprendre son travail :
 
 - **Reprendre** : la dernière page ouverte dans l'éditeur, en un clic ;
-- les **pages** de ses sections, filtrées par **Récentes** (les pages ouvertes récemment sur cet ordinateur, le filtre par défaut), **Brouillons**, **À publier** (les pages modifiées depuis votre dernière publication depuis cet ordinateur) ou **Toutes** (les dernières modifiées en premier) ;
+- les **pages** de ses sections, filtrées par **Récentes** (les pages ouvertes récemment sur cet ordinateur, le filtre par défaut), **Brouillons**, **À relire** (les pages en attente de [relecture](content.md#relecture), avec leur note ; affiché quand il y en a), **À publier** (les pages modifiées depuis votre dernière publication depuis cet ordinateur) ou **Toutes** (les dernières modifiées en premier) ;
 - des **liens rapides** : une nouvelle page dans chacune de ses sections (**+ page** pour les pages à la racine), **Médias**, **Voir le site**, et les liens ajoutés par le responsable (voir [plus bas](#liens-de-l-accueil)) ;
 - l'état du site : les pages à publier, avec **Publier**, les modifications à [envoyer](git.md), et le résultat de **Vérifier mes pages** (le front matter de toutes les pages, vérifié comme le fait Cecil) ;
 - **Nouvelle page**, dans la section de son choix.

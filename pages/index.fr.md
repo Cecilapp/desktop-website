@@ -4,9 +4,9 @@ title: Cecil Desktop
 hero:
   news: # pastille au-dessus du titre (optionnelle), p. ex. la dernière version
     badge: Nouveau
-    text: L'accueil du rédacteur reprend là où vous en étiez, avec des liens rapides
+    text: La relecture des pages : demandez une relecture, avec une note pour le relecteur
     page: docs/changelog
-    anchor: v0.25.0
+    anchor: v0.26.0
   title: Du Markdown au site en ligne, <span class="text-gold-400">en un clic</span>.
   text: "Une application desktop native pour gérer et builder vos sites statiques. Cecil est embarqué : rien d'autre à installer."
   note: Bêta, tout est inclus · Windows 10+ · macOS 12+ (Intel et Apple Silicon) · PHP et Cecil embarqués
