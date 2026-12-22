@@ -4,7 +4,7 @@ title: Cecil Desktop
 hero:
   news: # pastille au-dessus du titre (optionnelle), p. ex. la dernière version
     badge: Nouveau
-    text: La relecture des pages : demandez une relecture, avec une note pour le relecteur
+    text: Demandez une relecture de vos pages, avec une note pour le relecteur
     page: docs/changelog
     anchor: v0.26.0
   title: Du Markdown au site en ligne, <span class="text-gold-400">en un clic</span>.

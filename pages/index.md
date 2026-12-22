@@ -4,7 +4,7 @@ title: Cecil Desktop
 hero:
   news: # pill above the title (optional), e.g. the latest release
     badge: New
-    text: Page reviews: ask for a review, with a note for the reviewer
+    text: Ask for a review of your pages, with a note for the reviewer
     page: docs/changelog
     anchor: v0.26.0
   title: From Markdown to live site, <span class="text-gold-400">in one click</span>.
