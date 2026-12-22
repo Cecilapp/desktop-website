@@ -28,8 +28,22 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   await emu.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }] });
   const labelled = l => page.locator(`button[aria-label="${l}"]:visible, button[title="${l}"]:visible`).first();
 
-  // preparation, not recorded: the Editor view, with the front matter pane, the folders collapsed
+  // the notices of a site prepared for writing, shown in Management mode, are hidden (as in the screenshots)
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    document.head.appendChild(document.createElement('style')).textContent = '.role-band { display: none !important }';
+  }));
+
+  // preparation, not recorded: Management mode, as in the screenshot under the clip (a choice of this computer,
+  // restored at the end), the Editor view, with the front matter pane, the folders collapsed
   await page.goto(`${APP}/projects/${siteId}/pages?path=${encodeURIComponent(PAGE)}`); await sleep(4000);
+  const writing = !!await labelled('Switch to Management mode').count();
+  const switchMode = async to => {
+    await page.keyboard.press('Control+k'); await sleep(1200);
+    await page.keyboard.type(`Switch to ${to} mode`); await sleep(800);
+    await page.keyboard.press('Enter'); await sleep(2500);
+    await page.goto(`${APP}/projects/${siteId}/pages?path=${encodeURIComponent(PAGE)}`); await sleep(4000);
+  };
+  if (writing) await switchMode('Management');
   if (await labelled('Editor').count()) { await labelled('Editor').click(); await sleep(400); }
   if (await labelled('Collapse all folders').count()) { await labelled('Collapse all folders').click(); await sleep(500); }
   if (await labelled('Show the front matter and the outline').count()) { await labelled('Show the front matter and the outline').click(); await sleep(800); }
@@ -115,6 +129,7 @@ const siteId = execFileSync('php', ['-r', `$p = new PDO('sqlite:'.$argv[1]); $s 
   await page.locator('.cm-content').first().click(); await page.keyboard.press('Control+z'); await sleep(500);
   await page.evaluate(() => { document.getElementById('demo-cursor')?.remove(); document.getElementById('demo-ripple')?.remove(); });
   if (outputOpen) await toggleOutput();
+  if (writing) await switchMode('Writing');
   await emu.send('Emulation.clearDeviceMetricsOverride');
   await emu.send('Emulation.setEmulatedMedia', { features: [] });
   await b.close().catch(() => {});
